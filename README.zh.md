@@ -4,7 +4,7 @@
 
 ![P5 Calling Card、P3 Reload、P4 Golden 循环展示](media/three-skins.gif)
 
-**[下载 2.1.0](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.0)** · [English](README.md) · [兼容性证据](docs/COMPATIBILITY.md)
+**[下载 2.1.2](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.2)** · [English](README.md) · [兼容性证据](docs/COMPATIBILITY.md)
 
 打开 **设置 → 通用设置 → 外观** 下的 **皮肤**。选择即时生效，保存在当前客户端，默认使用 P5。
 
@@ -36,6 +36,10 @@ P5 用剪纸拼出一切：斜排的导航纸条、画在各栏后面的巨大�
 - **从设计上保护隐私。** P4 的电视只读取侧栏本来就显示的内容（会话标题和时间），加上发送状态和滚动高度，从不读取对话内容。
 
 上面的演示都是用带标注的夹具（`preview/persona.html`）和示例会话录制的，不是真实账号。
+
+## 2.1.2 修复
+
+P4G 电视塔里，转到背面或有别的电视挡住小窗时，实时会话会暂时隐藏。转回正面后恢复，仍可点击「回到电视前」。
 
 ## 2.1.1 新内容
 
@@ -243,7 +247,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 退出目标配置档后，安装下载的包，再启动配置档：
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.1.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.2.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -265,7 +269,7 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 校验压缩包：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.1.tgz
+Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.2.tgz
 ```
 
 ## 本地构建与夹具

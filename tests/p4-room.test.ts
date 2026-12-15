@@ -4,6 +4,7 @@ import { JSDOM } from 'jsdom'
 import { deskCamera, hashIndex, matrixCss, quadDeviation, quadMatrix, screenMargins, type Quad } from '../src/client/p4-room/projector.ts'
 import { createP4Room, findScreen, readMode, readSessionRows, roomWords } from '../src/client/p4-room/controller.ts'
 import { P4_ROOM_CSS } from '../src/client/p4-room/style.ts'
+import { createTowerScene } from '../src/client/p4-room/tower.ts'
 
 const apply = (m: number[], x: number, y: number) => {
   const w = m[3] * x + m[7] * y + m[15]
@@ -98,6 +99,33 @@ test('P4 tower: conversations come from the sidebar rows (key, title, age, selec
   const rows = readSessionRows(window.document)
   assert.deepEqual(rows, [{ key: 'session:a', title: '修正 側欄', time: '2分钟', selected: true, ws: 'workspace:w' }, { key: 'session:b', title: 'B', time: '', selected: false, ws: 'workspace:w' }])
   assert.ok(!JSON.stringify(rows).includes('secret'))
+})
+
+test('P4 tower: live picture requires a clear front view, but focus can always find its TV', () => {
+  const { document } = new JSDOM('').window
+  const ctx = new Proxy({}, { get: (_, key) => {
+    if (key === 'createImageData') return () => ({ data: [] })
+    if (key === 'createRadialGradient') return () => ({ addColorStop() {} })
+    if (key === 'measureText') return () => ({ width: 1 })
+    return () => {}
+  } })
+  Object.defineProperty(document.defaultView!.HTMLCanvasElement.prototype, 'getContext', { value: () => ctx })
+  const tower = createTowerScene(document)
+  try {
+    tower.setSessions([{ key: 'a', title: 'A', time: '' }], 'a', false)
+    const f = tower.frameOf('a')!
+    const front = f.c.clone().addScaledVector(f.normal, 2)
+    assert.ok(tower.frameOf('a', front))
+    assert.equal(tower.frameOf('a', f.c.clone().sub(f.normal)), null, 'back face')
+    const blocker = tower.scene.children.find(o => o.userData.tv?.key === null)!
+    blocker.quaternion.setFromUnitVectors(f.normal.clone().set(0, 0, 1), f.normal)
+    blocker.scale.setScalar(.15)
+    blocker.position.copy(f.c).addScaledVector(f.normal, 1).addScaledVector(f.right, f.w * .24)
+    assert.equal(tower.frameOf('a', front), null, 'only the right edge is obstructed')
+    assert.ok(tower.frameOf('a'), 'navigation must still be able to aim at the hidden TV')
+    blocker.position.copy(f.c).sub(f.normal)
+    assert.ok(tower.frameOf('a', front), 'a TV behind the screen does not block it')
+  } finally { tower.dispose() }
 })
 
 test('P4 tower: the scene choice defaults to the room and survives storage errors', () => {

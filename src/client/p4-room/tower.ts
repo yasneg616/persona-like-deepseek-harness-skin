@@ -169,6 +169,25 @@ export function createTowerScene(doc: Document) {
         return !rc.intersectObjects(bodies, false).some(hit => hit.object.userData.tv !== tv) })
     }
   }
+  // The HTML picture cannot share WebGL's depth buffer. Fall back to the TV's own
+  // texture whenever another cabinet overlaps even the edge of the picture.
+  const sight = new THREE.Raycaster(), hits: THREE.Intersection[] = []
+  const visibleFrom = (tv: Tv, camera: THREE.Vector3) => {
+    if (tv.scr.worldToLocal(O.copy(camera)).z <= 0) return false
+    // Sample the centre, edges and corners. Stop each ray at the glass.
+    for (const u of [0, -.49, .49]) for (const v of [0, -.49, .49]) {
+      P.set(u * tv.w * .62, v * tv.w * .465, 0).applyMatrix4(tv.scr.matrixWorld)
+      sight.far = P.distanceTo(camera)
+      sight.set(camera, N.subVectors(P, camera).normalize())
+      hits.length = 0
+      for (const other of tvs) {
+        if (other === tv) continue
+        sight.intersectObject(other.g, true, hits)
+        if (hits.length) return false
+      }
+    }
+    return true
+  }
   // antenna on whichever TV is highest
   const antenna = new THREE.Group()
   ;[-.5, .55].forEach(r => { const rod = new THREE.Mesh(track(new THREE.CylinderGeometry(.006, .009, .62, 6)), knobMat); rod.position.set(Math.sin(r) * .3, .3, 0); rod.rotation.z = -r; antenna.add(rod) })
@@ -249,12 +268,14 @@ export function createTowerScene(doc: Document) {
     bandOf: (key: string) => assign.get(key)?.band ?? 0,
     droppingUntil: () => grewAt ? grewAt + 1600 : 0,
     /** World-space picture of a conversation's TV (right-handed: right × up = normal). */
-    frameOf(key: string): ScreenFrame | null {
+    frameOf(key: string, camera?: THREE.Vector3): ScreenFrame | null {
       const a = assign.get(key); if (!a || a.band !== band) return null
       const tv = a.tv; scene.updateMatrixWorld()
+      const dr = drops.find(d => d.tv === tv)
+      if (camera && (dr || !visibleFrom(tv, camera))) return null
       const c = new THREE.Vector3(), q = new THREE.Quaternion(); tv.scr.getWorldPosition(c); tv.g.getWorldQuaternion(q)
       // while it is still falling, use where it will land
-      const dr = drops.find(d => d.tv === tv); if (dr) c.y += dr.y1 - tv.g.position.y
+      if (dr) c.y += dr.y1 - tv.g.position.y
       return { c, right: new THREE.Vector3(1, 0, 0).applyQuaternion(q), normal: new THREE.Vector3(0, 0, 1).applyQuaternion(q), w: tv.w * .62, h: tv.w * .465 }
     },
     pick(ray: THREE.Raycaster): string | null {

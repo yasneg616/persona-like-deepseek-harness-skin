@@ -4,7 +4,7 @@ Three complete visual worlds for the DeepSeek Harness desktop and web client. Pi
 
 ![P5 Calling Card, P3 Reload and P4 Golden in one loop](media/three-skins.gif)
 
-**[Download 2.1.0](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.0)** · [中文说明](README.zh.md) · [Compatibility](docs/COMPATIBILITY.md)
+**[Download 2.1.2](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.2)** · [中文说明](README.zh.md) · [Compatibility](docs/COMPATIBILITY.md)
 
 Open **Settings → General → Appearance** and use the **Skin** row. The choice applies immediately, is saved in this client profile, and defaults to P5.
 
@@ -36,6 +36,10 @@ P5 is built from cut paper: diagonal navigation slips, a giant architectural wor
 - **Private by construction.** P4's TVs read only what the sidebar already shows (session titles and times), plus sending state and scroll height. They never read the chat.
 
 The demos above were recorded from the labeled fixture (`preview/persona.html`) with sample sessions, not from a real account.
+
+## What’s new in 2.1.2
+
+In the P4G tower, the live conversation hides when its TV faces away or another set blocks the screen. Rotate back or return to the TV to resume.
 
 ## What’s new in 2.1.1
 
@@ -230,7 +234,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 With the target profile stopped, install the package and start the profile:
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.1.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.2.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -250,7 +254,7 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 Stop the DSH process first. The command drops this dependency and its line in `dsh.profile.bundles`. It does not edit the industrial package, the audio package, or `$env:USERPROFILE\.dsh\cordis.patch.yml`. Start DSH again. The web client then has no calling-card style, root attribute, or architectural word. Settings → Plugins can deselect the bundle without deleting the files; that selection is saved immediately and the client drops it on the next process start, not on a page reload. Launch the previous profile to leave `calling-card` unused. Do not grant `allow-version` unless you accept an untested host.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.1.tgz
+Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.2.tgz
 ```
 
 ## Develop

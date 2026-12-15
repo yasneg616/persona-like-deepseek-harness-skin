@@ -169,7 +169,7 @@ export function createP4Room(doc: Document, win: Window, frame: HTMLElement, art
     let focusKey = ''
     const roomPose = (): Pose => ({ pos: { ...R.ROOM_VIEW.pos }, tgt: { ...R.ROOM_VIEW.tgt }, fov: ROOM_FOV })
     const roomFrame = (): Frame => room.roomFrame()
-    const currentFrame = (): Frame | null => world === 'room' ? roomFrame() : (tower && focusKey ? tower.frameOf(focusKey) : null)
+    const currentFrame = (visibleOnly = false): Frame | null => world === 'room' ? roomFrame() : (tower && focusKey ? tower.frameOf(focusKey, visibleOnly ? room.camera.position : undefined) : null)
     /** Straight-on camera that lands the frame's picture exactly on the column box. */
     const facePose = (f: Frame | null): Pose | null => {
       if (!f || !box) return null
@@ -529,7 +529,9 @@ export function createP4Room(doc: Document, win: Window, frame: HTMLElement, art
     }
     const applyScreen = () => {
       if (!screen || !box) return
-      const f = currentFrame()
+      // Only the orbit and camera transitions need occlusion checks. At rest the
+      // focused TV is the editor, even if a neighbouring bezel touches a corner.
+      const f = currentFrame(view === 'orbit' || !!tween)
       const hide = !f
       if (hide !== offscreen) { offscreen = hide; html.toggleAttribute('data-p4-offscreen', hide) }
       if (!f) return

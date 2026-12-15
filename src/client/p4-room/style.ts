@@ -57,8 +57,9 @@ html[data-p4-3d] .dsh-p4-room-glass { display: block; }
 @keyframes p4r-fade { to { opacity: 0; } }
 html:is([data-p4-room-view="room"], [data-p4-room-view="orbit"]) .dsh-p4-room-glass { pointer-events: auto; cursor: zoom-in; }
 html[data-p4-room-view="focus"] .dsh-p4-room-gl { filter: blur(3.5px) brightness(.88) saturate(.95); }
-/* the conversation has no TV in this band / world: keep it out of sight and out of reach */
+/* Hidden or occluded TVs must not intercept clicks on the cabinets in front. */
 html[data-p4-offscreen] [data-p4-screen], html[data-p4-offscreen] .dsh-p4-room-glass { opacity: 0 !important; pointer-events: none !important; }
+html[data-p4-offscreen] [data-p4-screen] * { pointer-events: none !important; }
 /* diving into the TV: the room goes yellow-black */
 html[data-p4-dive] .dsh-p4-room-gl { transition-duration: .28s; filter: grayscale(1) sepia(1) saturate(7) hue-rotate(20deg) contrast(2.8) brightness(1.1); }
 /* tower: drag / wheel / pick surface under the native columns */
