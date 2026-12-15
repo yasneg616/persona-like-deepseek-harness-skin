@@ -5,7 +5,8 @@
  * full of static, P5 a tilted calling card with a star. Styles ship with the
  * component so they look the same whichever mode is active.
  */
-import type { KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent } from 'react'
+import { readMotionMode, writeMotionMode, type MotionMode } from './ambient.ts'
 
 export type PickerPersona = 'p3' | 'p4' | 'p5'
 
@@ -67,7 +68,46 @@ const CSS = `
 .dsh-persona-pick button[aria-checked="true"][data-v="p4"] { border-color: #ffd21a; box-shadow: 4px 4px 0 #111; }
 .dsh-persona-pick button[aria-checked="true"][data-v="p5"] { border-color: #e5191c; box-shadow: 4px 4px 0 #000; }
 .dsh-persona-pick button[aria-checked="true"] small { opacity: 1; }
+.dsh-persona-stack { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.dsh-motion-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.dsh-motion-pick > span { font: 700 12px/1 PersonaCondensed, "Barlow Semi Condensed", sans-serif; letter-spacing: 1px; opacity: .75; margin-right: 4px; }
+.dsh-motion-pick button { all: unset; cursor: pointer; padding: 4px 12px; font: 700 12px/1.2 PersonaCondensed, "Barlow Semi Condensed", sans-serif; letter-spacing: 1px;
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent); transform: skewX(-8deg); transition: border-color .14s, background-color .14s; corner-shape: round; }
+.dsh-motion-pick button:hover { border-color: color-mix(in srgb, currentColor 55%, transparent); }
+.dsh-motion-pick button:focus-visible { outline: 2px dashed currentColor; outline-offset: 2px; }
+.dsh-motion-pick button[aria-checked="true"] { border-color: currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
 `
+
+const MOTION: MotionMode[] = ['auto', 'full', 'lite']
+function motionWords(lang: string) {
+  if (/^zh-(tw|hk|mo|hant)/.test(lang)) return { label: '動效', auto: '自動', full: '完整', lite: '流暢', tip: { auto: '畫面跟不上時，背景動畫自動降到 30／20 幀', full: '背景動畫一律全速', lite: '背景動畫固定 30 幀，給較弱的顯示卡' } }
+  if (lang.startsWith('zh')) return { label: '动效', auto: '自动', full: '完整', lite: '流畅', tip: { auto: '画面跟不上时，背景动画自动降到 30／20 帧', full: '背景动画一律全速', lite: '背景动画固定 30 帧，给较弱的显卡' } }
+  return { label: 'Motion', auto: 'Auto', full: 'Full', lite: 'Smooth', tip: { auto: 'Background loops drop to 30/20 fps when frames fall behind', full: 'Background loops always at full rate', lite: 'Background loops at 30 fps, for weaker GPUs' } }
+}
+
+/** Background motion: auto (step down when frames fall behind), full, or a fixed 30 fps. */
+export function MotionPicker({ win, lang }: { win: Window | null, lang: string }) {
+  const [mode, setMode] = useState<MotionMode>(() => readMotionMode(win))
+  const words = motionWords(lang)
+  const pick = (next: MotionMode) => { setMode(next); writeMotionMode(win, next) }
+  const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0
+    if (!step) return
+    event.preventDefault()
+    const next = MOTION[(MOTION.indexOf(mode) + step + MOTION.length) % MOTION.length]
+    pick(next)
+    const group = event.currentTarget
+    queueMicrotask(() => group.querySelector<HTMLButtonElement>(`[data-m="${next}"]`)?.focus())
+  }
+  return (
+    <div className="dsh-motion-pick" role="radiogroup" aria-label={words.label} data-dsh-motion-picker onKeyDown={onKey}>
+      <span aria-hidden="true">{words.label}</span>
+      {MOTION.map(m => (
+        <button key={m} type="button" role="radio" data-m={m} aria-checked={m === mode} tabIndex={m === mode ? 0 : -1} title={words.tip[m]} onClick={() => pick(m)}>{words[m]}</button>
+      ))}
+    </div>
+  )
+}
 
 export function PersonaPicker({ value, label, onPick }: { value: PickerPersona, label: string, onPick: (next: PickerPersona) => void }) {
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {

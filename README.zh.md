@@ -4,7 +4,7 @@
 
 ![P5 Calling Card、P3 Reload、P4 Golden 循环展示](media/three-skins.gif)
 
-**[下载 2.1.2](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.2)** · [English](README.md) · [兼容性证据](docs/COMPATIBILITY.md)
+**[下载 2.1.3](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.3)** · [English](README.md) · [兼容性证据](docs/COMPATIBILITY.md)
 
 打开 **设置 → 通用设置 → 外观** 下的 **皮肤**。选择即时生效，保存在当前客户端，默认使用 P5。
 
@@ -33,9 +33,15 @@ P5 用剪纸拼出一切：斜排的导航纸条、画在各栏后面的巨大�
 - **原生优先。** 宿主的会话、Markdown、流式输出、输入框和菜单都不会被替换或搬走。皮肤只负责框住和装扮它们，你点到的永远是真正的控件。
 - **原创美术。** 每一张插画都是为这套皮肤画的：不使用游戏素材，不画角色，也不画剪影。
 - **尊重你的动效。** 进场动画只播一次，打字时不会重播；开启 `prefers-reduced-motion` 时直接显示静止的最终画面。
+- **跟得上你的显卡。** 背景里一直在动的循环（P3 列车、P5 星空斜线、P4 电视玻璃）会先全速播放；画面跟不上时自动降到每秒 30／20 帧，把其余帧留给滚动和打字。皮肤选择下方的 **动效** 可以改成 **完整**（一律全速）或 **流畅**（固定 30 帧）。
 - **从设计上保护隐私。** P4 的电视只读取侧栏本来就显示的内容（会话标题和时间），加上发送状态和滚动高度，从不读取对话内容。
 
 上面的演示都是用带标注的夹具（`preview/persona.html`）和示例会话录制的，不是真实账号。
+
+## 2.1.3 修复
+
+- **P4 电视玻璃。**打开没有对话的页面（自动化任务、插件、设置）时，电视那层半透明玻璃不再留在原地；切回会话后，对话会重新以正确的大小贴回屏幕。
+- **集成显卡更流畅。**背景循环动画在画面跟不上时自动降到每秒 30／20 帧。皮肤选择下方新增 **动效**：**自动**、**完整**、**流畅**。
 
 ## 2.1.2 修复
 
@@ -247,7 +253,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 退出目标配置档后，安装下载的包，再启动配置档：
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.2.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.3.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -269,7 +275,7 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 校验压缩包：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.2.tgz
+Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.3.tgz
 ```
 
 ## 本地构建与夹具

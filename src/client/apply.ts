@@ -1,4 +1,5 @@
 import { mountP3Chrome } from './p3-chrome.ts'
+import { createAmbientGovernor } from './ambient.ts'
 import { BrandMark, BrandName, CallingCardOverlay, HeroMark } from './overlay.tsx'
 import { installSkinStyle, STYLE_ID } from './dom.ts'
 import { createPersonaPreference, PersonaOverlay, PersonaSettings, usePersona } from './persona.tsx'
@@ -116,6 +117,12 @@ export function apply(ctx: SkinContext, documentRef: Document = document, css = 
     }
   })
   ctx.effect(() => mountP3Chrome(documentRef))
+  // Endless background loops step down to 30/20 fps when the window cannot keep up (weak or integrated GPUs).
+  ctx.effect(() => {
+    const governor = createAmbientGovernor(documentRef, documentRef.defaultView ?? window)
+    const stop = preference.subscribe(() => governor.reset())
+    return () => { stop(); governor.dispose() }
+  })
   whenSlot(ctx, 'shell.overlay', () => ctx.slots.register({
     name: 'shell.overlay',
     id: OVERLAY_ID,

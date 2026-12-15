@@ -32,6 +32,7 @@ html[data-p4-3d][data-dsh-persona] [data-p4-screen] [data-conversation-content]:
 .dsh-p4-room-glass { position: absolute; z-index: 2; pointer-events: none; border-radius: 7% / 9.3%; overflow: hidden; transform-origin: 0 0; display: none;
   --p4-noise: none; }
 html[data-p4-3d] .dsh-p4-room-glass { display: block; }
+html[data-p4-3d] .dsh-p4-room-glass[data-idle] { display: none; }
 .dsh-p4-room-glass::before { content: ""; position: absolute; inset: 0; z-index: 3;
   background:
     radial-gradient(ellipse 46% 30% at 28% 14%, rgba(255,255,255,.07), transparent 70%),

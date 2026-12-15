@@ -4,7 +4,7 @@ Three complete visual worlds for the DeepSeek Harness desktop and web client. Pi
 
 ![P5 Calling Card, P3 Reload and P4 Golden in one loop](media/three-skins.gif)
 
-**[Download 2.1.2](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.2)** · [中文说明](README.zh.md) · [Compatibility](docs/COMPATIBILITY.md)
+**[Download 2.1.3](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/tag/v2.1.3)** · [中文说明](README.zh.md) · [Compatibility](docs/COMPATIBILITY.md)
 
 Open **Settings → General → Appearance** and use the **Skin** row. The choice applies immediately, is saved in this client profile, and defaults to P5.
 
@@ -33,9 +33,15 @@ P5 is built from cut paper: diagonal navigation slips, a giant architectural wor
 - **Native first.** The host's sessions, Markdown, streaming, composer and menus are never replaced or moved. The skin frames and styles them; your clicks still go to the real controls.
 - **Original artwork.** Every illustration is drawn for this skin: no game assets, characters or silhouettes.
 - **Motion that respects you.** Entrances play once and never replay while you type. With `prefers-reduced-motion`, you get the still final composition.
+- **Keeps up with your GPU.** Endless background loops (P3's train, P5's stars and slashes, P4's TV glass) start at full rate; when frames fall behind they step down to 30, then 20 updates a second, leaving the frames in between for scrolling and typing. **Motion** under the skin picker switches to **Full** (always full rate) or **Smooth** (fixed 30 fps).
 - **Private by construction.** P4's TVs read only what the sidebar already shows (session titles and times), plus sending state and scroll height. They never read the chat.
 
 The demos above were recorded from the labeled fixture (`preview/persona.html`) with sample sessions, not from a real account.
+
+## What’s new in 2.1.3
+
+- **P4 TV glass.** Opening a page without a conversation (Automation, Plugins, Settings) no longer leaves the TV's tinted glass behind, and coming back lays the conversation onto the screen at the right size again.
+- **Smoother on integrated GPUs.** Background loops step down to 30, then 20 fps when frames fall behind. **Motion** under the skin picker switches between **Auto**, **Full** and **Smooth**.
 
 ## What’s new in 2.1.2
 
@@ -234,7 +240,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 With the target profile stopped, install the package and start the profile:
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.2.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.3.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -254,7 +260,7 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 Stop the DSH process first. The command drops this dependency and its line in `dsh.profile.bundles`. It does not edit the industrial package, the audio package, or `$env:USERPROFILE\.dsh\cordis.patch.yml`. Start DSH again. The web client then has no calling-card style, root attribute, or architectural word. Settings → Plugins can deselect the bundle without deleting the files; that selection is saved immediately and the client drops it on the next process start, not on a page reload. Launch the previous profile to leave `calling-card` unused. Do not grant `allow-version` unless you accept an untested host.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.2.tgz
+Get-FileHash -Algorithm SHA256 .\dsh-calling-card-skin-2.1.3.tgz
 ```
 
 ## Develop

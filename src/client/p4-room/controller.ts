@@ -200,6 +200,7 @@ export function createP4Room(doc: Document, win: Window, frame: HTMLElement, art
     }
 
     // ---------- layout: 4:3 box inside the grid cell ----------
+    let lastCss = '', offscreen = false
     let size = { w: 0, h: 0 }
     let marked: Element | null = null
     let cr: DOMRect = canvas.getBoundingClientRect()
@@ -208,8 +209,14 @@ export function createP4Room(doc: Document, win: Window, frame: HTMLElement, art
       if (el !== screen) {
         if (screen) release(screen)
         screen = el
+        // A new column (or none) must not inherit the last column's picture: forget the
+        // applied transform and box so the next frame lays the new column onto the TV.
+        box = null; lastCss = ''; glass.style.transform = ''
+        if (offscreen) { offscreen = false; html.removeAttribute('data-p4-offscreen') }
         if (screen) { screen.setAttribute('data-p4-screen', ''); margins = { mx: 0, my: 0 }; observeScreen(screen) }
       }
+      // Global pages (automation, plugins, settings…) have no conversation column: no glass either.
+      glass.toggleAttribute('data-idle', !screen)
       if (!screen) { box = null; return }
       // the conversation root (the 2D P4 bezel lived on it) is marked here instead of matched with :has()
       const root = screen.querySelector('[data-conversation-content]')?.parentElement ?? null
@@ -522,7 +529,7 @@ export function createP4Room(doc: Document, win: Window, frame: HTMLElement, art
     }
 
     // ---------- render loop (paused while hidden) ----------
-    let raf = 0, last = performance.now(), acc = 0, lastCss = '', offscreen = false
+    let raf = 0, last = performance.now(), acc = 0
     const proj = (p: V3, cr: DOMRect) => {
       const v = room.camera.position.clone().set(p.x, p.y, p.z).project(room.camera)
       return { x: cr.left + (v.x + 1) / 2 * cr.width, y: cr.top + (1 - v.y) / 2 * cr.height, behind: v.z > 1 }

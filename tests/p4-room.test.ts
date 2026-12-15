@@ -144,3 +144,8 @@ test('P4 room: every piece of furniture has a name plate and a line, in the app 
   assert.match(roomWords('zh-cn', 3, day).table[1], /叠了 4 张/)
   assert.equal(roomWords('zh-hant', 0, day).wardrobe[0], '衣櫃')
 })
+
+test('P4 room: global pages without a conversation column hide the TV glass', () => {
+  // the controller flags the glass data-idle when findScreen() finds no column (automation, plugins, settings…)
+  assert.match(P4_ROOM_CSS, /\.dsh-p4-room-glass\[data-idle\]\s*{[^}]*display:\s*none/)
+})

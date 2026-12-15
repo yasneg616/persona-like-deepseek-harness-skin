@@ -1,5 +1,5 @@
 import { createP3RouteSplash } from './persona-route-splash.ts'
-import { PersonaPicker } from './persona-picker.tsx'
+import { MotionPicker, PersonaPicker } from './persona-picker.tsx'
 import { createP3Scene } from './persona-scene.ts'
 import { createP3Immersion } from './persona-immersion.ts'
 import { createP4Immersion, createP4RouteSplash, createP4Scene } from './persona-p4.ts'
@@ -125,7 +125,10 @@ export function PersonaSettings({ preference, documentRef }: { preference: Prefe
   return (
     <div className="dsh-persona-settings">
       <label id={id}>{label}</label>
-      <PersonaPicker value={persona} label={label} onPick={next => preference.set(next)} />
+      <div className="dsh-persona-stack">
+        <PersonaPicker value={persona} label={label} onPick={next => preference.set(next)} />
+        <MotionPicker win={documentRef.defaultView} lang={lang} />
+      </div>
     </div>
   )
 }
