@@ -8,7 +8,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=D81735)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/latest) [![Stars](https://img.shields.io/github/stars/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=111111)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/stargazers) [![MIT](https://img.shields.io/badge/license-MIT-D81735?style=flat-square)](LICENSE)
 
-[**ダウンロード v2.1.3**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.3/dsh-calling-card-skin-2.1.3.tgz) · [リリース](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [不具合報告](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
+[**ダウンロード v2.1.4**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.4/dsh-calling-card-skin-2.1.4.tgz) · [リリース](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [不具合報告](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
 
 </div>
 
@@ -18,7 +18,7 @@ DeepSeek Harness のデスクトップ版と Web 版向けの独立した UI ス
 
 > デモはサンプルセッションを使ったプレビュー環境で撮影されており、実際のアカウントではありません。
 
-v2.1.3 では P4 の全体設定画面に残るテレビのガラス表現を修正し、Auto / Full / Smooth のモーション設定を追加しました。
+v2.1.4 DSH 0.3.0-rc.4 に対応しました。
 
 ## 主な機能
 
@@ -58,7 +58,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 3. 対象プロファイルのプロセスを停止し、以下のコマンドで追加、設定確認、起動を行います。
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.3.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.4.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -73,10 +73,10 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 
 ## 互換性
 
-宣言された対応範囲は以下のとおりです。0.3.0-rc.1 と rc.2 は互換性資料に検証記録がありますが、正式版 0.3.0 は当時互換性の宣言のみで実機確認されていません。ウィンドウ操作はホストのインターフェースに依存します。バージョン制限を解除する前に資料を参照してください。
+宣言された対応範囲は以下のとおりです。0.3.0-rc.1、rc.2 と rc.4 は互換性資料に検証記録がありますが、正式版 0.3.0 は当時互換性の宣言のみで実機確認されていません。ウィンドウ操作はホストのインターフェースに依存します。バージョン制限を解除する前に資料を参照してください。
 
 ```text
->=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0
+>=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0
 ```
 
 ## ドキュメントと開発

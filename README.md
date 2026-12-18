@@ -8,7 +8,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=D81735)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/latest) [![Stars](https://img.shields.io/github/stars/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=111111)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/stargazers) [![MIT](https://img.shields.io/badge/license-MIT-D81735?style=flat-square)](LICENSE)
 
-[**Download v2.1.3**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.3/dsh-calling-card-skin-2.1.3.tgz) · [Releases](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [Issues](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
+[**Download v2.1.4**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.4/dsh-calling-card-skin-2.1.4.tgz) · [Releases](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [Issues](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
 
 </div>
 
@@ -18,7 +18,7 @@ An independent UI skin for the DeepSeek Harness desktop and web client. Switch b
 
 > Demos use sample sessions in the labeled preview fixture, not a real account.
 
-v2.1.3 fixes P4 TV glass on global pages and adds Auto / Full / Smooth motion settings for smoother background loops.
+v2.1.4 adds support for DSH 0.3.0-rc.4.
 
 ## Highlights
 
@@ -58,14 +58,14 @@ dsh --profile calling-card --from-default-profile web --dump-config
 3. Stop the target profile, then add the package, inspect its configuration and launch it with the following commands.
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.3.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.4.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
 
 4. Open the full local URL printed by `dsh` if needed. In **Settings → General → Appearance → Skin**, select a visual world. The selection is saved in this profile and defaults to P5.
 
-Stop that profile before removal, then restart it. Disabling the bundle via Plugins also requires a full process restart, not just a page reload.
+Stop that profile before removal, then restart it. After disabling the bundle in Plugins, restart the full DSH process. A page reload does not remove the style.
 
 ```powershell
 dsh plugin --profile calling-card remove dsh-calling-card-skin
@@ -73,10 +73,10 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 
 ## Compatibility
 
-Declared version range is below. The 0.3.0-rc.1 and rc.2 checks are documented, but the final 0.3.0 build was declared compatible without a live check at that time. Window control support depends on host interfaces. See compatibility evidence before overriding a version gate.
+Declared version range is below. The 0.3.0-rc.1, rc.2 and rc.4 checks are documented, but the final 0.3.0 build was declared compatible without a live check at that time. Window control support depends on host interfaces. See compatibility evidence before overriding a version gate.
 
 ```text
->=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0
+>=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0
 ```
 
 ## Documentation & development
