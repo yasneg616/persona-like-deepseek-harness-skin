@@ -1,5 +1,9 @@
 # Compatibility
 
+## 2.1.4
+
+The engine and optional DSH peer ranges include 0.3.0-rc.4. In an isolated Windows desktop profile, the packed skin switched from P5 to P3 to P4 and back to P5. The composer stayed mounted in all three modes. No model requests were sent.
+
 ## 2.1.1 desktop check
 
 0.3.0-rc.2 is added to `engines.dsh` and the `@deepseek-ai/dsh` peer. The client bundles in the rc.2 desktop `app.asar` still carry 151 of the 162 hashed host classes the skin names; the other 11 (`XAL7Ya_*`, `qgYWUG_*`, `qpBK2a_card`, `St8tea_overlay`, `GAkraW_fade`) were already absent in 0.3.0-rc.1 and only matter on 0.2 builds. No `data-*` hook the skin reads was removed between rc.1 and rc.2.
