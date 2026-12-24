@@ -1,5 +1,18 @@
 # Compatibility
 
+## 2.1.5
+
+The engine and optional DSH peer ranges include 0.4.0-alpha.1. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.0-alpha.1 desktop app, in P5, P3 and P4, on a light and a dark system: new session, a conversation with tool output, plugin market, automation and settings. The right panel was opened, made full screen and closed on a dark system. The console showed no errors. Replies came from a local mock model.
+
+What changed for this host:
+
+- 0.4.0 renders the P5 headline through `display: contents` slot hosts, so the marker now goes to the element that holds the text.
+- The right panel is absolutely placed. Its width is read from the last track of the grid the host writes inline on the frame, and the panel is held to the room a persona's wider sidebar leaves.
+- Host tokens that follow the system scheme are pinned to their dark values, because all three personas are dark on either scheme.
+- Settings rows sit in cards, plugin pages have no ground of their own, and terminals inside a P5 sheet need light type.
+
+The extra browser suite (`npm run test:ui`) still targets the 1.x fixtures: 15 of 37 pass, the same 15 as in 2.1.4.
+
 ## 2.1.4
 
 The engine and optional DSH peer ranges include 0.3.0-rc.4. In an isolated Windows desktop profile, the packed skin switched from P5 to P3 to P4 and back to P5. The composer stayed mounted in all three modes. No model requests were sent.

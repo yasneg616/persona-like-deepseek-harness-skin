@@ -55,13 +55,14 @@ function Mark({ value }: { value: PickerPersona }) {
 }
 
 const CSS = `
+.dsh-persona-settings > label { flex: none; white-space: nowrap; }
 .dsh-persona-pick { display: flex; gap: 10px; flex-wrap: wrap; }
-.dsh-persona-pick button { all: unset; cursor: pointer; box-sizing: border-box; display: grid; grid-template-columns: 44px auto; align-items: center; gap: 10px; min-width: 150px; padding: 8px 14px 8px 8px;
+.dsh-persona-pick button { all: unset; cursor: pointer; box-sizing: border-box; display: grid; grid-template-columns: 40px auto; align-items: center; justify-content: start; gap: 8px; min-width: 122px; padding: 8px 12px 8px 7px;
   border: 2px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); transform: skewX(-8deg); transition: transform .14s, border-color .14s, box-shadow .14s; corner-shape: round; }
 .dsh-persona-pick button > * { transform: skewX(8deg); }
-.dsh-persona-pick svg { width: 44px; height: 44px; display: block; }
+.dsh-persona-pick svg { width: 40px; height: 40px; display: block; }
 .dsh-persona-pick b { display: block; font: italic 900 20px/1 PersonaCondensed, "Barlow Semi Condensed", "Arial Narrow", sans-serif; letter-spacing: .5px; }
-.dsh-persona-pick small { display: block; margin-top: 2px; font: 700 11px/1.2 PersonaCondensed, "Barlow Semi Condensed", sans-serif; letter-spacing: 2px; text-transform: uppercase; opacity: .7; }
+.dsh-persona-pick small { display: block; margin-top: 2px; font: 700 11px/1.2 PersonaCondensed, "Barlow Semi Condensed", sans-serif; letter-spacing: 1px; white-space: nowrap; text-transform: uppercase; opacity: .7; }
 .dsh-persona-pick button:hover { transform: skewX(-8deg) translateY(-2px); border-color: color-mix(in srgb, currentColor 55%, transparent); }
 .dsh-persona-pick button:focus-visible { outline: 2px dashed currentColor; outline-offset: 3px; }
 .dsh-persona-pick button[aria-checked="true"][data-v="p3"] { border-color: #34e1ff; box-shadow: 4px 4px 0 #1455f5; }

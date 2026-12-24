@@ -109,3 +109,14 @@ test('stylesheet keeps paper slips, stepped leaves, and reduced motion', () => {
   assert.doesNotMatch(css, /height:\s*14px;\s*\n\s*background:\s*var\(--dsh-cc-red\)/)
   assert.doesNotMatch(css, /top:\s*18px;\s*right:\s*22px/)
 })
+
+test('the headline plate lands on the text box inside the slot hosts of DSH 0.4', () => {
+  const dom = new JSDOM(`<div data-phase="hero">
+    <span class="hitbox"><div><svg class="dsh-cc-hero"></svg></div></span>
+    <span class="title"><div style="display:contents"><div style="display:contents"><span id="text">Into the Unknown</span></div></div><span>Preview</span></span>
+  </div>`)
+  syncHeroType(dom.window.document)
+  assert.equal(dom.window.document.querySelector('[data-cc-hero-title]')?.id, 'text')
+  assert.equal(dom.window.document.querySelectorAll('[data-cc-hero-title]').length, 1)
+  assert.equal(dom.window.document.querySelector('[data-cc-hero-tag]')?.textContent, 'Preview')
+})

@@ -8,7 +8,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=D81735)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/latest) [![Stars](https://img.shields.io/github/stars/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=111111)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/stargazers) [![MIT](https://img.shields.io/badge/license-MIT-D81735?style=flat-square)](LICENSE)
 
-[**下載安裝套件 v2.1.4**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.4/dsh-calling-card-skin-2.1.4.tgz) · [發行版本](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [問題回報](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
+[**下載安裝套件 v2.1.5**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.5/dsh-calling-card-skin-2.1.5.tgz) · [發行版本](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [問題回報](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 > 展示影片錄自含示例工作階段的預覽頁面，非真實帳號。
 
-v2.1.4 新增對 DSH 0.3.0-rc.4 的支援。
+v2.1.5 新增對 DSH 0.4.0-alpha.1 的支援。開啟右側面板時對話會讓出位置，三種風格在淺色系統下也能看清。
 
 ## 核心特色
 
@@ -58,7 +58,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 3. 停止目標 profile，再執行下列命令安裝外掛、檢查設定並啟動。
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.4.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.5.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -73,10 +73,10 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 
 ## 相容性
 
-宣告支援下方版本範圍。0.3.0-rc.1、rc.2 及 rc.4 驗證記錄在相容文件中；正式 0.3.0 當時僅宣告相容，未實機驗證。視窗控制依賴主程式介面，強制略過版本檢查前請閱讀相容性證據。
+宣告支援下方版本範圍。0.3.0-rc.1、rc.2、rc.4 及 0.4.0-alpha.1 驗證記錄在相容文件中；正式 0.3.0 當時僅宣告相容，未實機驗證。視窗控制依賴主程式介面，強制略過版本檢查前請閱讀相容性證據。
 
 ```text
->=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0
+>=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1
 ```
 
 ## 文件與開發
