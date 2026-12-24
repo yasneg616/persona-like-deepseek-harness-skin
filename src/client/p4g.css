@@ -92,7 +92,7 @@ html[data-dsh-persona="p4g"] .p3r-gear .spark path { fill: #fff; stroke: var(--p
 @keyframes p4g-twinkle { 50% { scale: .55; rotate: 45deg; } }
 
 /* ------------------------------------------------------------------ date + weather medallion */
-html[data-dsh-persona="p4g"] .p3r-clock { right: 36px; top: 56px; align-items: center; gap: 12px; padding: 6px 54px 8px 24px; background: var(--p4g-black); border-radius: 40px 0 0 40px; box-shadow: 0 0 0 3px var(--p4g-yellow), 6px 6px 0 3px var(--p4g-black); }
+html[data-dsh-persona="p4g"] .p3r-clock { right: calc(var(--p3r-right, 0px) + 36px); top: 56px; align-items: center; gap: 12px; padding: 6px 54px 8px 24px; background: var(--p4g-black); border-radius: 40px 0 0 40px; box-shadow: 0 0 0 3px var(--p4g-yellow), 6px 6px 0 3px var(--p4g-black); }
 html[data-dsh-persona="p4g"] .p3r-clock b { color: #fff; font: italic 900 clamp(34px, 2.8vw, 52px)/.9 var(--p3r-cond); letter-spacing: -1px; text-shadow: none; }
 html[data-dsh-persona="p4g"] .p3r-clock .meta { padding-bottom: 0; }
 html[data-dsh-persona="p4g"] .p3r-clock .meta span { background: var(--p4g-yellow); color: var(--p4g-black); }

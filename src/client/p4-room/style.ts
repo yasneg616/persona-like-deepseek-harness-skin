@@ -103,8 +103,11 @@ html[data-p4-dragging] .dsh-p4-tower-input { cursor: grabbing; }
 .dsh-p4-slogan .k { margin: 22px 0 0 34%; width: 52%; background: #0a0a0a; color: #fff; font: 800 22px/40px "Barlow Condensed", system-ui, sans-serif; letter-spacing: .3em; padding-left: 26px; white-space: nowrap; overflow: hidden; }
 .dsh-p4-slogan .k em { font-style: normal; color: #ffd400; }
 
-.dsh-p4-room-hud { position: absolute; right: 18px; bottom: 16px; z-index: 30; pointer-events: auto; display: none; gap: 10px; align-items: center; }
+.dsh-p4-room-hud { position: absolute; right: calc(var(--p3r-right, 0px) + 18px); bottom: 16px; z-index: 30; pointer-events: auto; display: none; gap: 10px; align-items: center; }
 html[data-p4-3d] .dsh-p4-room-hud { display: flex; }
+html[data-p4-3d] .dsh-p4-room-hud[data-idle] { display: none; }
+/* a full-screen right panel takes the whole window: no switch and no TV glass on top of it */
+html[data-p4-3d] [data-rightbar-fullscreen] :is(.dsh-p4-room-hud, .dsh-p4-room-glass) { visibility: hidden; }
 .dsh-p4-room-hud button { font: 800 14px/1 system-ui, sans-serif; letter-spacing: .06em; color: #0a0a0a; background: #ffd400; border: 0; padding: 9px 16px 9px 14px; cursor: pointer;
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); box-shadow: 0 0 0 2px #0a0a0a; }
 .dsh-p4-room-hud button:hover { background: #fff36a; }

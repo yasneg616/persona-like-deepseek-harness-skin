@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { restoreCollage, syncCollage } from './collage.ts'
 import { cutoutFor } from './cutouts.ts'
-import { clearHeroType, clearNavLeaves, syncHeroType, syncNavLeaves, syncSideWidth } from './leaves.ts'
+import { clearHeroType, clearNavLeaves, sidebarColumn, syncHeroType, syncNavLeaves, syncSideWidth } from './leaves.ts'
 import { countFlows, burstFor, createBurst } from './sfx.ts'
 import { createConversationWindow } from './conversation-window.ts'
 import { createEntryTracker } from './motion.ts'
@@ -196,6 +196,8 @@ export function CallingCardOverlay() {
       syncNavLeaves(document)
       syncHeroType(document)
       syncSideWidth(document)
+      // Letters dress chat messages; on plugin and automation pages the tab would only cover their toolbar.
+      if (toggle) toggle.hidden = document.querySelector('[data-global-panel]') !== null
       rail.sync()
       chrome.sync()
       syncWidgets(document)
@@ -274,6 +276,12 @@ export function CallingCardOverlay() {
     const handle = frame?.querySelector('[data-side="sidebar"]')
     const handleObserver = new MutationObserver(() => syncSideWidth(document))
     if (handle) handleObserver.observe(handle, { attributes: true, attributeFilter: ['style'] })
+    // The host's inline grid carries the right panel: opened, closed and dragged.
+    if (frame) handleObserver.observe(frame, { attributes: true, attributeFilter: ['style', 'data-rightbar-collapsed'] })
+    // The host animates its tracks, so a width read when the panel opens can be half way.
+    const side = sidebarColumn(document)
+    const sideObserver = side && typeof ResizeObserver === 'function' ? new ResizeObserver(() => syncSideWidth(document)) : null
+    if (side) sideObserver?.observe(side)
     const onToggle = () => {
       letters = letters === 'collage' ? 'plain' : 'collage'
       writeMode(storage, letters)
@@ -307,6 +315,7 @@ export function CallingCardOverlay() {
       window.clearTimeout(settleHeadings)
       observer.disconnect()
       handleObserver.disconnect()
+      sideObserver?.disconnect()
       window.removeEventListener('resize', onResize)
       if (field && field.parentElement !== node) node.insertBefore(field, node.firstChild)
       ground?.remove()

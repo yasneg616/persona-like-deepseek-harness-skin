@@ -1,3 +1,5 @@
+import { rightPanelWidth } from './right-panel.ts'
+
 const LEAF = 'data-cc-leaf'
 
 /** Accurate short names for the real host pages. Unknown labels get no gloss. */
@@ -89,6 +91,9 @@ export function clearNavLeaves(documentRef: Document): void {
   }
 }
 
+/** The P5 sheet needs this much beside the right panel: its margins plus a composer whose keys still fit. */
+const CHAT_MIN = 480
+
 const HERO_TITLE = 'data-cc-hero-title'
 const HERO_TAG = 'data-cc-hero-tag'
 
@@ -102,6 +107,20 @@ export function clearHeroType(documentRef: Document): void {
     node.removeAttribute(HERO_TAG)
     node.removeAttribute('data-cc-hero-group')
   }
+}
+
+/**
+ * DSH 0.4 renders the headline through a slot, whose hosts are `display: contents` and cannot carry the paper
+ * plate. Walk in to the element that holds the text itself; on older hosts that is the title already.
+ */
+function textBox(title: Element): Element {
+  let box = title
+  while (box.childElementCount === 1 && !Array.from(box.childNodes).some((node) => node.nodeType === 3 && node.textContent?.trim())) {
+    const inner = box.firstElementChild as Element
+    if (inner.classList.contains('dsh-cc-word') || !inner.textContent?.trim()) break
+    box = inner
+  }
+  return box
 }
 
 export function syncHeroType(documentRef: Document): void {
@@ -124,7 +143,7 @@ export function syncHeroType(documentRef: Document): void {
   group.setAttribute('data-cc-hero-group', '')
   const title = group.firstElementChild
   const tag = group.lastElementChild !== title ? group.lastElementChild : null
-  title?.setAttribute(HERO_TITLE, '')
+  if (title) textBox(title).setAttribute(HERO_TITLE, '')
   tag?.setAttribute(HERO_TAG, '')
 }
 
@@ -145,8 +164,7 @@ export function syncSideWidth(documentRef: Document): void {
   const measured = side instanceof HTMLElement ? Math.round(side.getBoundingClientRect().width) : 0
   const width = Number.isFinite(raw) && raw > 0 ? Math.round(raw) : measured
   if (width > 0) documentRef.documentElement.style.setProperty('--dsh-cc-side', `${width}px`)
-  const right = frame?.querySelector('[data-rightbar-col]')
-  if (right instanceof HTMLElement) {
-    documentRef.documentElement.style.setProperty('--dsh-cc-right', `${Math.round(right.getBoundingClientRect().width)}px`)
+  if (frame?.querySelector('[data-rightbar-col]')) {
+    documentRef.documentElement.style.setProperty('--dsh-cc-right', `${rightPanelWidth(frame, (measured || width) + CHAT_MIN)}px`)
   }
 }

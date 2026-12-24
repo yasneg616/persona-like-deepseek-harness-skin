@@ -150,8 +150,102 @@ export const CALLING_CARD_TOKENS: ThemeTokenOverrides = {
   '--dsw-specific-tip': same(PAPER),
 }
 
+/**
+ * The three personas are dark rooms whatever the host's scheme is. These are the host tokens that change with the
+ * scheme (DSH 0.4.0-alpha.1), at their dark values: without them a light system puts pale surfaces under the
+ * personas' light type. Every palette below lies on top. Hosts that do not know a name ignore it.
+ */
+const DARK_ROOM: Record<string, string> = {
+  '--dsw-alias-label-shimmer': 'color-mix(in srgb, #fff 45%, transparent)',
+  '--dsw-alias-bg-document-preview': '#151517',
+  '--dsw-alias-bg-mask-1': '#00000080',
+  '--dsw-alias-bg-mask-drop': '#272730b3',
+  '--dsw-alias-appearance-selected-fill': '#43454a',
+  '--dsw-alias-appearance-selected-border': '#979da6',
+  '--dsw-alias-bg-skeleton': '#ffffff14',
+  '--dsw-alias-border-inverted': '#ffffff0f',
+  '--dsw-alias-border-l2-darkmode-thin': '#ffffff0f',
+  '--dsw-alias-border-l3': '#ffffff29',
+  '--dsw-alias-border-l4': '#fff3',
+  '--dsw-alias-brand-primary-new-colorprimary-new-color': '#5686fe',
+  '--dsw-alias-button-ghost-active-border': '#81858c',
+  '--dsw-alias-button-info-fill': '#7aaaff',
+  '--dsw-alias-button-info-hover': '#4176e6',
+  '--dsw-alias-illustration-backing': '#43454a',
+  '--dsw-alias-illustration-detail': '#81858c',
+  '--dsw-alias-illustration-inset': '#43454a',
+  '--dsw-alias-illustration-shadow': '#43454a',
+  '--dsw-alias-illustration-surface': '#61666b',
+  '--dsw-alias-interactive-bg-hover-accent': '#ffffff3d',
+  '--dsw-alias-interactive-bg-hover-danger': '#f25a5a26',
+  '--dsw-alias-json-tree-hover': '#e8eaed0d',
+  '--dsw-alias-json-tree-icon': '#9aa0a6',
+  '--dsw-alias-json-tree-keyword': '#99c8ff',
+  '--dsw-alias-json-tree-number': '#99c8ff',
+  '--dsw-alias-json-tree-property': '#5db0d7',
+  '--dsw-alias-json-tree-punctuation': '#e8eaed',
+  '--dsw-alias-json-tree-string': '#f28b82',
+  '--dsw-alias-label-deep-diving': 'color-mix(in srgb, #5686fe 55%, #adb2b8)',
+  '--dsw-alias-label-deep-diving-shimmer': 'color-mix(in srgb, #93c5fd 65%, #7aaaff)',
+  '--dsw-alias-label-primary-bluish': '#f9fafb',
+  '--dsw-alias-label-primary-dimmed': '#ebeef2',
+  '--dsw-alias-markdown-tag': '#2c2c2e',
+  '--dsw-alias-scrollbar-bg-l1': '#3c3c3d',
+  '--dsw-alias-scrollbar-bg-l2': '#545557',
+  '--dsw-alias-scrollbar-hover-l1': '#545557',
+  '--dsw-alias-scrollbar-hover-l2': '#65676b',
+  '--dsw-alias-state-business-primary': '#7aaaff',
+  '--dsw-alias-state-business-tertiary': '#34415b',
+  '--dsw-alias-code-diff-added': '#22c55e1f',
+  '--dsw-alias-code-diff-deleted': '#f25a5a1f',
+  '--dsw-alias-file-diff-added-bg': '#1f3124',
+  '--dsw-alias-file-diff-added-gutter': '#132016',
+  '--dsw-alias-file-diff-added-marker': '#41c977',
+  '--dsw-alias-file-diff-deleted-bg': '#3c1f1b',
+  '--dsw-alias-file-diff-deleted-gutter': '#28130e',
+  '--dsw-alias-file-diff-deleted-marker': '#fa423e',
+  '--dsw-alias-state-done-primary': '#a78bfa',
+  '--dsw-alias-state-error-primary': '#f25a5a',
+  '--dsw-alias-state-idle-primary': '#545557',
+  '--dsw-alias-state-success-tertiary': '#233c2c',
+  '--dsw-alias-state-warn-tertiary': '#27241f',
+  '--dsw-alias-switch-thumb': '#adb2b8',
+  '--dsw-alias-toast-bg': '#43454a',
+  '--dsw-alias-tooltip-bg': '#43454a',
+  '--dsw-alias-tooltip-key-bg': 'color-mix(in srgb, #43454a, white 18%)',
+  '--dsw-alias-turn-trigger-bg': '#ffffff14',
+  '--dsw-alias-turn-trigger-bg-hover': '#ffffff24',
+  '--dsw-alias-onboarding-card-fill': 'color-mix(in srgb, #2c2c2e 80%, transparent)',
+  '--dsw-alias-onboarding-secondary-fill': '#48494c',
+  '--dsw-alias-onboarding-checkbox-border': '#ffffff1f',
+  '--dsw-specific-guide-hero': '#3c3c3d',
+  '--dsw-specific-sidebar-right-flash': '#fff',
+}
+
+/** Cards, menus and floating keys carry palette text, so each persona names their fills. */
+function surfaces(fill: string, raised: string, edge: string, menu: string): Record<string, string> {
+  return {
+    '--dsw-alias-card-fill': fill,
+    '--dsw-alias-card-fill-hover': raised,
+    '--dsw-alias-card-tile-fill': raised,
+    '--dsw-alias-illustration-background': raised,
+    '--dsw-alias-button-floating-fill': raised,
+    '--dsw-alias-button-floating-hover': edge,
+    '--dsw-menu-surface-fill': menu,
+  }
+}
+
+const pairs = (tokens: Record<string, string>): ThemeTokenOverrides =>
+  Object.fromEntries(Object.entries(tokens).map(([name, value]) => [name, same(value)]))
+
+const P5_TOKENS: ThemeTokenOverrides = {
+  ...pairs(DARK_ROOM),
+  ...CALLING_CARD_TOKENS,
+  ...pairs(surfaces('#141414', '#242424', '#3a3a3a', '#111111f2')),
+}
+
 export function personaTokens(persona: 'p3' | 'p4' | 'p5'): ThemeTokenOverrides {
-  if (persona === 'p5') return CALLING_CARD_TOKENS
+  if (persona === 'p5') return P5_TOKENS
   // P4 Golden: the conversation is a lit CRT picture, so a warm dark palette with yellow accents
   const gold = persona === 'p4'
   const base = gold ? '#14110a' : '#020a2e'
@@ -163,6 +257,11 @@ export function personaTokens(persona: 'p3' | 'p4' | 'p5'): ThemeTokenOverrides 
   const border = gold ? '#6b5a26' : '#435d90'
   const hover = gold ? '#ffd40024' : '#8fe6ff24'
   const tokens: Record<string, string> = {
+    ...DARK_ROOM,
+    ...surfaces(surface, raised, border, surface),
+    '--dsw-alias-button-ghost-active-fill': raised,
+    '--dsw-alias-interactive-bg-hover-solid': raised,
+    '--dsw-alias-menu-group-header-fill': surface,
     '--dsw-alias-bg-base': base,
     '--dsw-alias-bg-layer-1': surface,
     '--dsw-alias-bg-layer-2': surface,
@@ -203,12 +302,12 @@ export function personaTokens(persona: 'p3' | 'p4' | 'p5'): ThemeTokenOverrides 
     '--dsw-specific-sidebar-nav-item-active': raised,
     '--dsw-specific-sidebar-nav-item-active-accent': text,
   }
-  return Object.fromEntries(Object.entries(tokens).map(([name, value]) => [name, same(value)]))
+  return pairs(tokens)
 }
 
 export function assertUnifiedTokens(tokens: ThemeTokenOverrides): void {
   for (const [name, modes] of Object.entries(tokens)) {
-    if (!name.startsWith('--dsw-alias-') && !name.startsWith('--dsw-specific-')) {
+    if (!/^--dsw-(?:alias|specific|menu)-/.test(name)) {
       throw new Error(`token ${name} is outside the theme override names`)
     }
     if (typeof modes?.light !== 'string' || typeof modes.dark !== 'string') {

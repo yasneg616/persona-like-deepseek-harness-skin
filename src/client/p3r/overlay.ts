@@ -19,6 +19,7 @@ import { CAPSULE_SVG, HEADPHONES_SVG } from './art.ts'
 import { P4G_FLOWER_SVG, P4G_SPARK_SVG, P4G_WEATHER_SVG } from '../p4g/art.ts'
 import { chromeLabels, mountChrome } from '../chrome.ts'
 import { personaClock } from '../persona-clock.ts'
+import { rightPanelWidth } from '../right-panel.ts'
 
 type Item = { key: string, en: string, zh: string, find: (d: Document) => HTMLButtonElement | null }
 
@@ -57,6 +58,8 @@ export function readWorkspaces(d: Document): Workspace[] {
 }
 
 const STRIP = 150
+/** Beside an open right panel: gap from the seam to the chat, the narrowest chat, its right padding in p3r.css, and the narrowest cell for the P4 television. */
+const SEAM_GAP = 70, CHAT_MIN = 440, CHAT_RIGHT = 40, TV_MIN = 620
 const ease = (t: number) => 1 - Math.pow(1 - t, 3)
 
 /** `p4g` reuses this composition for P4 Golden: no train/water/dive, a straight yellow paper edge, flowers instead of the capsule. */
@@ -194,17 +197,23 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
     // the host's own (user-dragged) sidebar width, and the right bar, feed the grid track in p3r.css
     const handle = frame.querySelector<HTMLElement>(':scope > [data-side="sidebar"]'), raw = handle ? Number.parseFloat(handle.style.left) : Number.NaN
     if (Number.isFinite(raw) && raw > 0) setVar(frame, '--p3r-host-side', `${Math.round(raw)}px`)
-    const rightCol = frame.querySelector<HTMLElement>('[data-rightbar-col]')
-    setVar(frame, '--p3r-right', `${rightCol && !frame.hasAttribute('data-rightbar-collapsed') ? Math.round(rightCol.scrollWidth) : 0}px`)
+    // an open right panel narrows the white side (data-p3r-panel in p3r.css) before anything is measured against it
+    frame.toggleAttribute('data-p3r-panel', rightPanelWidth(frame, 0) > 0)
     const col = sideCol(), right = col ? col.getBoundingClientRect().right - fr.left : 0
     target = collapsed() || right < 60 ? STRIP : Math.max(STRIP, right)
+    // the menu straddles the seam, so the P3 chat starts past it; beside a wide panel it moves below the menu instead
+    const past = Math.min(440, Math.max(180, W * .23))
+    const panel = rightPanelWidth(frame, target + (gold ? TV_MIN : SEAM_GAP + CHAT_MIN + CHAT_RIGHT))
+    const tight = !gold && panel > 0 && W - panel - target - past - CHAT_RIGHT < CHAT_MIN
+    setVar(frame, '--p3r-right', `${panel}px`)
+    frame.toggleAttribute('data-p3r-tight', tight)
     if (!base) base = target
     frame.classList.toggle('p3r-collapsed', target === STRIP)
     // the chat starts past the menu that straddles the seam
     const center = gold ? null : frame.querySelector<HTMLElement>('[class*="_centerCol"], #center')
     const colLeft = center ? center.getBoundingClientRect().left - fr.left : 0
     if (!gold) {
-      setVar(frame, '--p3r-chat-left', `${Math.round(target + Math.min(440, Math.max(180, W * .23)))}px`)
+      setVar(frame, '--p3r-chat-left', `${Math.round(target + (tight ? SEAM_GAP : past))}px`)
       setVar(frame, '--p3r-col-left', `${Math.round(colLeft)}px`)
     }
   }
@@ -438,7 +447,13 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
   const handleMo = new win.MutationObserver(schedule)
   const handleEl = frame.querySelector(':scope > [data-side="sidebar"]')
   if (handleEl) handleMo.observe(handleEl, { attributes: true, attributeFilter: ['style'] })
+  // the host's inline grid carries the right panel's width; our own frame vars live in the same attribute, so compare
+  let grid = frame.style.gridTemplateColumns
+  const gridMo = new win.MutationObserver(() => { const now = frame.style.gridTemplateColumns; if (now !== grid) { grid = now; schedule() } })
+  gridMo.observe(frame, { attributes: true, attributeFilter: ['style'] })
   const ro = new win.ResizeObserver(schedule); ro.observe(frame)
+  // the host animates its grid tracks: measure again as the white side settles
+  const side = sideCol(); if (side) ro.observe(side)
   sync(); base = target; drawSeam(win.performance.now())
   if (!reduce && !gold) raf = win.requestAnimationFrame(loop)
   startDive()
@@ -447,7 +462,7 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
     disposed = true
     endDive()
     win.cancelAnimationFrame(raf); win.clearInterval(clock)
-    mo.disconnect(); handleMo.disconnect(); ro.disconnect()
+    mo.disconnect(); handleMo.disconnect(); gridMo.disconnect(); ro.disconnect()
     win.removeEventListener('pointermove', onPointer)
     win.removeEventListener('pointerdown', skip, true); win.removeEventListener('keydown', skip, true)
     frame.removeEventListener('scroll', queueStrings, true)
@@ -457,6 +472,7 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
     back.remove()
     ui.innerHTML = ''
     frame.removeAttribute('data-p3r'); frame.removeAttribute('data-p3r-dark'); frame.removeAttribute('data-p3r-dive')
+    frame.removeAttribute('data-p3r-panel'); frame.removeAttribute('data-p3r-tight')
     frame.classList.remove('p3r-collapsed'); frame.style.removeProperty('--p3r-seam')
     frame.style.removeProperty('--p3r-chat-left'); frame.style.removeProperty('--p3r-col-left')
     frame.style.removeProperty('--p3r-host-side'); frame.style.removeProperty('--p3r-right')

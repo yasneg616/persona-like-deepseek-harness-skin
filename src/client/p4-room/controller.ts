@@ -217,6 +217,8 @@ export function createP4Room(doc: Document, win: Window, frame: HTMLElement, art
       }
       // Global pages (automation, plugins, settings…) have no conversation column: no glass either.
       glass.toggleAttribute('data-idle', !screen)
+      // …and the room switch would sit on their own bottom-right buttons.
+      hud.toggleAttribute('data-idle', frame.querySelector('[data-global-panel]') !== null)
       if (!screen) { box = null; return }
       // the conversation root (the 2D P4 bezel lived on it) is marked here instead of matched with :has()
       const root = screen.querySelector('[data-conversation-content]')?.parentElement ?? null

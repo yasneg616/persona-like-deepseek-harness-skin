@@ -30,6 +30,15 @@ html[data-dsh-persona="p3r"] [data-p3r] > :not(.p3r-back):not([data-shell-overla
 html[data-dsh-persona="p3r"] [data-p3r] { --p3r-side: min(46%, max(34%, var(--p3r-host-side, 280px))); }
 html[data-dsh-persona="p3r"] [data-p3r]:not([data-sidebar-collapsed], [data-sidebar-drawer]) { grid-template-columns: var(--p3r-side) minmax(0, 1fr) minmax(0, var(--p3r-right, 0px)) !important; }
 html[data-dsh-persona="p3r"] [data-p3r]:not([data-sidebar-collapsed], [data-sidebar-drawer]) > [data-side="sidebar"] { left: var(--p3r-side) !important; }
+/* the host's right panel hangs from the window edge at its own width: hold it to the track the chat leaves free, drag handle included */
+html[data-dsh-persona="p3r"] [data-p3r][data-p3r-panel] { --p3r-side: min(46%, max(26%, var(--p3r-host-side, 280px))); }
+html[data-dsh-persona="p3r"] [data-p3r-panel]:not([data-rightbar-fullscreen]) [data-rightbar-col] [data-sidebar-right-panel][data-sidebar-right-open] { max-width: var(--p3r-right); }
+html[data-dsh-persona="p3r"] [data-p3r-panel]:not([data-rightbar-fullscreen]) > [data-side="rightbar"] { left: calc(100% - var(--p3r-right, 0px)) !important; }
+html[data-dsh-persona="p3r"] [data-p3r][data-p3r-tight] [class*="_centerCol"], html[data-dsh-persona="p3r"] [data-p3r][data-p3r-tight] > #center { padding-top: clamp(250px, 20.8vw, 430px) !important; }
+/* a full-screen right panel takes the whole window; the menu, clock and player would float on top of it */
+html[data-dsh-persona="p3r"] [data-rightbar-fullscreen] .p3r-ui, html[data-dsh-persona="p3r"] [data-rightbar-fullscreen] .p3r-ui * { visibility: hidden !important; }
+/* plugin pages are see-through on the host; the scene behind them needs the same plate the automation page has */
+html[data-dsh-persona="p3r"] [data-p3r] :is([data-plugin-panel], .V7pFBG_page) { background: var(--dsw-alias-bg-base) !important; }
 html[data-dsh-persona="p3r"] .p3r-back { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 html[data-dsh-persona="p3r"] .p3r-train-host { position: absolute; inset: 0; }
 html[data-dsh-persona="p3r"] .p3r-water { position: absolute; inset: 0; transition: background .6s;
@@ -140,7 +149,8 @@ html[data-dsh-persona="p3r"] .p3r-gear .capsule { position: absolute; left: 0; t
 html[data-dsh-persona="p3r"] .p3r-gear svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 /* ------------------------------------------------------------------ clock */
-html[data-dsh-persona="p3r"] .p3r-clock { position: absolute; right: 64px; top: 66px; z-index: 3; display: flex; align-items: flex-end; gap: 14px; font-family: var(--p3r-cond); font-style: italic; }
+html[data-dsh-persona="p3r"] [data-p3r-tight] .p3r-clock { display: none; }
+html[data-dsh-persona="p3r"] .p3r-clock { position: absolute; right: calc(var(--p3r-right, 0px) + 64px); top: 66px; z-index: 3; display: flex; align-items: flex-end; gap: 14px; font-family: var(--p3r-cond); font-style: italic; }
 html[data-dsh-persona="p3r"] .p3r-clock b { font: italic 900 clamp(46px, 4.6vw, 90px)/0.82 var(--p3r-cond); letter-spacing: -3px; text-shadow: 0 5px 0 rgba(4,14,90,.45); }
 html[data-dsh-persona="p3r"] .p3r-clock .meta { display: grid; gap: 4px; padding-bottom: 6px; }
 html[data-dsh-persona="p3r"] .p3r-clock .meta span { justify-self: start; font: italic 900 20px var(--p3r-cond); letter-spacing: 1px; background: #fff; color: var(--p3r-navy); padding: 0 10px; transform: skewX(-12deg); }

@@ -231,6 +231,13 @@ html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay]) > div:has([data
   background: var(--dsh-cc-ink);
 }
 
+/* The host's right panel hangs from the window edge at its own width. Hold it to the track the sheet leaves free, drag handle included. */
+html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay]):not([data-rightbar-fullscreen]) [data-rightbar-col] [data-sidebar-right-panel][data-sidebar-right-open] {
+  max-width: var(--dsh-cc-right, none);
+}
+html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay]):not([data-rightbar-fullscreen]) > [data-side="rightbar"] {
+  left: calc(100% - var(--dsh-cc-right, 0px)) !important;
+}
 html[data-dsh-calling-card-skin] [data-rightbar-col] {
   background: #111;
   box-shadow: inset 7px 0 0 #fff;
@@ -2017,6 +2024,9 @@ html[data-dsh-calling-card-skin] .dsh-cc-letters {
   filter: drop-shadow(5px 5px 0 var(--dsh-cc-red));
   transition: transform 160ms cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+html[data-dsh-calling-card-skin] .dsh-cc-letters[hidden] {
+  display: none;
+}
 html[data-dsh-calling-card-skin] .dsh-cc-letters-kicker {
   grid-column: 1 / -1;
   justify-self: start;
@@ -3487,7 +3497,11 @@ html[data-dsh-calling-card-skin] [data-code-block-banner] button[aria-pressed="t
   background: var(--dsh-cc-red) !important;
   color: #fff !important;
 }
+/* A terminal is a black slab even on a paper sheet, so it brings its own light type. */
 html[data-dsh-calling-card-skin] [data-terminal] {
+  --dsw-alias-label-primary: #f7f4ee;
+  --dsw-alias-label-secondary: #d9d4ca;
+  --dsw-alias-label-tertiary: #a9a49a;
   border-radius: 0 !important;
   background: #0c0c0c !important;
   color: #f7f4ee;
@@ -3807,7 +3821,7 @@ html[data-dsh-calling-card-skin] [data-signed-out][aria-haspopup="menu"]:not([da
   height: 32px !important;
   margin: 6px 16px 16px 34px;
   padding: 0 8px !important;
-  gap: 8px !important;
+  gap: 16px !important;
   border: 3px solid #0c0c0c !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -4704,6 +4718,20 @@ html[data-dsh-calling-card-skin] [data-shortcut-modal="settings"] [class*="RmVo8
   border: 0 !important;
   box-shadow: none !important;
   padding: 0 !important;
+}
+/* DSH 0.4 collects the rows into cards, so inside one every row keeps its own breathing room and rule. */
+html[data-dsh-calling-card-skin] [data-shortcut-modal="settings"] [class*="RmVo8q_section"] > * [class*="RmVo8q_card"] :is(
+  .dsh-persona-settings,
+  [class*="uYSObG_row"],
+  [class*="_0NG6bG_row"],
+  [class*="V68kMG_row"],
+  [class*="CDP_Dq_row"],
+  [class*="1jfq5W_row"],
+  [class*="7qxJPq_row"],
+  [class*="ySdeRa_field"],
+  [class*="Iwzhua_group"]
+) {
+  padding: 12px 0 !important;
 }
 html[data-dsh-calling-card-skin] .dsh-persona-settings {
   display: flex;
