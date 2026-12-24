@@ -2,7 +2,7 @@
 
 ## 2.1.5
 
-The engine and optional DSH peer ranges include 0.4.0-alpha.1. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.0-alpha.1 desktop app, in P5, P3 and P4, on a light and a dark system: new session, a conversation with tool output, plugin market, automation, settings, and the right panel opened, full screen and closed. The console showed no errors. Replies came from a local mock model.
+The engine and optional DSH peer ranges include 0.4.0-alpha.1. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.0-alpha.1 desktop app, in P5, P3 and P4, on a light and a dark system: new session, a conversation with tool output, plugin market, automation and settings. The right panel was opened, made full screen and closed on a dark system. The console showed no errors. Replies came from a local mock model.
 
 What changed for this host:
 
