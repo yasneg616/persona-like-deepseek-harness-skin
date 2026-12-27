@@ -174,6 +174,9 @@ html[data-dsh-persona="p3r"] [data-p3r] [class*="_scrollArea"] { scrollbar-width
 html[data-dsh-persona="p3r"] .p3r-fade { position: absolute; left: 0; width: max(0px, calc(var(--p3r-seam, 300px) - 60px)); z-index: 2; pointer-events: none; }
 html[data-dsh-persona="p3r"] .p3r-fade.top { top: 0; height: 30vh; background: linear-gradient(var(--p3r-paper) 0 18vh, transparent); }
 html[data-dsh-persona="p3r"] [data-p3r] [class*="_scrollArea"] { padding-bottom: 150px !important; }
+/* Since DSH 0.4 the list scrolls inside its own box. The room for MORE and the veil has to scroll with it, or the rows end at a hard edge above the veil. */
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_scrollArea"]:has([data-sidebar-list-area]) { padding-bottom: 0 !important; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_scrollArea"] [data-sidebar-list-area]::after { content: ""; display: block; flex: 0 0 100%; height: 150px; }
 html[data-dsh-persona="p3r"] [data-p3r] [class*="_sidebarCol"] { position: relative; }
 html[data-dsh-persona="p3r"] [data-p3r] [class*="_sidebarCol"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 170px; z-index: 4; pointer-events: none;
   background: linear-gradient(transparent, var(--p3r-paper) 62%); }
@@ -194,6 +197,21 @@ html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] { position: fi
   background: transparent !important; display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 8px; overflow: visible !important; }
 html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] :is([class*="_headerActions"], [class*="_searchSlot"]) { display: flex !important; flex-wrap: nowrap; gap: 8px; width: auto !important; max-width: none !important; overflow: visible !important; opacity: 1 !important; background: transparent !important; }
 html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] [class*="_sectionLabel"] { display: none !important; }
+/* session search: the field opens in the same lane, and its slanted key is taller than the host's 28px box */
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] :is([class$="_search"], [class*="_search "]) { overflow: visible !important; height: 38px !important; border: 0 !important; background: transparent !important; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"]:has([class*="_searchExpanded"]) { width: clamp(120px, calc(var(--p3r-side, 34%) - 280px), 280px) !important; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sessionOverflowButton"] { color: color-mix(in srgb, var(--p3r-navy) 78%, transparent) !important; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sessionOverflowButton"]:is(:hover, :focus-visible) { color: var(--p3r-navy) !important; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] [class*="_searchSlotExpanded"] { flex: 1 1 auto; min-width: 0; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] [class*="_headerActionsHidden"] { display: none !important; }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] [class*="_searchExpanded"] { width: 100% !important; gap: 8px; box-shadow: inset 0 -3px 0 var(--p3r-navy); }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] [class*="_searchInput"] { color: var(--p3r-navy) !important; caret-color: var(--p3r-red); font: 700 15px var(--p3r-sans); }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sectionHeader"] [class*="_searchInput"]::placeholder { color: color-mix(in srgb, var(--p3r-navy) 62%, transparent); }
+/* the results lie on the persona's light side: dark type, and no station line running through it */
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sidebarCol"] :is([class*="_searchTree"], [class*="_empty"]) { color: var(--p3r-navy);
+  --dsw-alias-label-primary: var(--p3r-navy); --dsw-alias-label-secondary: color-mix(in srgb, var(--p3r-navy) 86%, transparent); --dsw-alias-label-tertiary: color-mix(in srgb, var(--p3r-navy) 72%, transparent);
+  --dsw-alias-bg-skeleton: color-mix(in srgb, var(--p3r-navy) 14%, transparent); }
+html[data-dsh-persona="p3r"] [data-p3r] [class*="_sidebarCol"] [class*="_searchHighlight"] { color: inherit; text-decoration-color: color-mix(in srgb, var(--p3r-cyan) 62%, transparent); }
 html[data-dsh-persona="p3r"] [data-p3r] :is([class*="_sectionHeader"], [class*="_footArea"]) button:not(button[aria-haspopup]) { flex: none; width: 38px !important; height: 38px !important; display: grid !important; place-items: center; padding: 0 !important; margin: 0 !important;
   border: 3px solid var(--p3r-navy) !important; border-radius: 0 !important; color: var(--p3r-navy) !important; background: #fff !important; transform: skewX(-14deg); }
 html[data-dsh-persona="p3r"] [data-p3r] :is([class*="_sectionHeader"], [class*="_footArea"]) button:not(button[aria-haspopup]) svg { transform: skewX(14deg); }
@@ -209,6 +227,7 @@ html[data-dsh-persona="p3r"] [data-p3r] [class*="_moreAnchor"] > button { positi
 html[data-dsh-persona="p3r"] [data-p3r] [class*="_listArea"], html[data-dsh-persona="p3r"] [data-p3r] [class*="GAkraW_list"]:not([class*="_listArea"]) {
   background: linear-gradient(90deg, transparent 33px, var(--p3r-navy) 33px 43px, transparent 43px), linear-gradient(90deg, transparent 36px, var(--p3r-cyan) 36px 40px, transparent 40px) !important;
   background-size: 100% 100% !important; }
+html[data-dsh-persona="p3r"] [data-p3r] :is([class*="_listArea"], [class*="GAkraW_list"]:not([class*="_listArea"])):has([class*="_searchTree"]) { background: none !important; }
 html[data-dsh-persona="p3r"] [data-p3r] [data-row-key^="workspace:"] { position: relative; min-height: 64px !important; height: auto !important; padding: 8px 10px 8px 74px !important; background: transparent !important; border-radius: 0 !important; color: var(--p3r-navy) !important; }
 html[data-dsh-persona="p3r"] [data-p3r] [data-row-key^="workspace:"]::before { content: ""; position: absolute; left: 13px; top: 50%; width: 50px; height: 50px; margin-top: -25px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 8px solid var(--p3r-navy); box-shadow: 0 0 0 4px var(--p3r-paper); transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
 html[data-dsh-persona="p3r"] [data-p3r] [data-row-key^="workspace:"]:hover::before { transform: scale(1.1); }
@@ -269,7 +288,8 @@ html[data-dsh-persona="p3r"] [data-p3r] [data-chat-flow-kind="tool-call"]:not([d
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card] { position: relative; isolation: isolate; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; color: var(--p3r-navy) !important; padding: 14px 26px 10px 32px !important; }
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; clip-path: polygon(1.6% 6%, 100% 0, 98.4% 100%, 0 94%); }
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card]::after { content: ""; position: absolute; inset: 8px -10px -10px 10px; z-index: -2; background: var(--p3r-ink); clip-path: polygon(1.6% 6%, 100% 0, 98.4% 100%, 0 94%); }
-html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card] :is([data-composer-input], [contenteditable], textarea, button, [class*="_tools"], [class*="_trailing"]) { color: var(--p3r-navy) !important; font-family: var(--p3r-sans); }
+/* navy is for the white card only: the / and @ menus hang inside the card but are dark sheets of their own */
+html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card] :is([data-composer-input], [contenteditable], textarea, button, [class*="_tools"], [class*="_trailing"]):where(:not([data-composer-overlay] *)) { color: var(--p3r-navy) !important; font-family: var(--p3r-sans); }
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card] [class*="_primary"] { width: 46px !important; height: 46px !important; border: 0 !important; border-radius: 0 !important; background: var(--p3r-red) !important; color: #fff !important; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-seat] [class*="_dock"] { color: var(--p3r-pale) !important; font: italic 700 13px var(--p3r-cond), var(--p3r-sans) !important; letter-spacing: 1px; }
 

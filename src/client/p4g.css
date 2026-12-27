@@ -110,8 +110,15 @@ html[data-dsh-persona="p4g"] .p3r-clock svg[data-persona-weather="fog"] .w-fog {
 html[data-dsh-persona="p4g"] [data-p3r] [class*="_scrollRegion"] { padding-top: 34vh !important; }
 html[data-dsh-persona="p4g"] [data-p3r] [class*="_scrollArea"] { padding-top: 10px !important; }
 html[data-dsh-persona="p4g"] [data-p3r] [class*="_sidebarCol"] [class*="_root"]:not(:has([class*="_scrollRegion"])) [class*="_regionArea"] { padding-top: 34vh !important; }
-html[data-dsh-persona="p4g"] [data-p3r] [class*="_sidebarCol"]::after { background: linear-gradient(transparent, #ffa600 62%); }
-html[data-dsh-persona="p4g"] [data-p3r-dark] [class*="_sidebarCol"]::after { background: linear-gradient(transparent, var(--p3r-paper) 62%); }
+/* The cork board is clipped to its slant, so it is a layer of its own and a veil over the column would bury the workspace
+   tools that live inside it. The veil over the board hangs behind those tools; the column's own only fills around the board. */
+html[data-dsh-persona="p4g"] [data-p3r] [class*="_sidebarCol"] { --p4g-veil: linear-gradient(transparent, #ffa600 62%); }
+html[data-dsh-persona="p4g"] [data-p3r-dark] [class*="_sidebarCol"] { --p4g-veil: linear-gradient(transparent, var(--p3r-paper) 62%); }
+html[data-dsh-persona="p4g"] [data-p3r] [class*="_sidebarCol"]::after { z-index: -1; background: var(--p4g-veil); }
+html[data-dsh-persona="p4g"] [data-p3r] [class*="_sectionHeader"]::before { content: ""; position: fixed; left: 0; right: calc(100% - var(--p3r-side, 34%)); bottom: 0; height: 170px; z-index: -1; pointer-events: none; background: var(--p4g-veil); }
+html[data-dsh-persona="p4g"] .p3r-collapsed [class*="_sectionHeader"]::before { display: none; }
+html[data-dsh-persona="p4g"] [data-p3r] [class*="_sidebarCol"] [class*="_scrollArea"]:has([data-sidebar-list-area]) { padding-bottom: 0 !important; }
+html[data-dsh-persona="p4g"] [data-p3r] [class*="_searchTree"] { flex: 1 0 100%; min-width: 0; }
 html[data-dsh-persona="p4g"] [data-p3r] [data-row-key^="workspace:"] [class*="_title"] { font-family: var(--p4g-serif), var(--p3r-sans) !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: 0; }
 html[data-dsh-persona="p4g"] [data-p3r] [data-row-key^="session:"] [class*="_time"] { color: #8a4b00 !important; }
 html[data-dsh-persona="p4g"] [data-p3r] [data-row-key^="session:"]:hover:not([aria-selected="true"]) { background: rgba(18,17,13,.1) !important; }

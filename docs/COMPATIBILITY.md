@@ -1,5 +1,18 @@
 # Compatibility
 
+## 2.1.6
+
+The engine and optional DSH peer ranges include 0.4.0-rc.1. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.0-rc.1 desktop app. P5, P3 and P4 were checked on a light and a dark system: new session, a conversation with tool output, plugins, automation and settings. Trajectory, the `/` and `@` menus, session search, the plugin market and the expanded and collapsed sidebar were checked on a light system, the right panel on a dark one. The console showed no errors. Replies came from a local mock model.
+
+None of the class names, attributes or tokens the skin uses were removed between 0.4.0-alpha.1 and 0.4.0-rc.1. The fixes below also apply to 0.4.0-alpha.1:
+
+- The workspace list scrolls inside its own box since 0.4. The room for the bottom row moved into that box, so rows no longer end at a hard edge.
+- The P4 cork board is a layer of its own. Its veil now hangs behind the workspace tools instead of covering them.
+- The P3/P4 seam is measured from the layout. The opening slides the columns with transforms, and a reading taken on the way left the seam and the chat about 80px short.
+- The `/` and `@` menus hang inside the composer card but are dark sheets, so the card's navy type no longer applies to them.
+
+`npm run test:ui` still targets the 1.x fixtures; see 2.1.5.
+
 ## 2.1.5
 
 The engine and optional DSH peer ranges include 0.4.0-alpha.1. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.0-alpha.1 desktop app, in P5, P3 and P4, on a light and a dark system: new session, a conversation with tool output, plugin market, automation and settings. The right panel was opened, made full screen and closed on a dark system. The console showed no errors. Replies came from a local mock model.

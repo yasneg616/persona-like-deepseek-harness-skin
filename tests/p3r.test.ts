@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { JSDOM } from 'jsdom'
-import { P3R_ITEMS, readWorkspaces } from '../src/client/p3r/overlay.ts'
+import { layoutLeft, P3R_ITEMS, readWorkspaces } from '../src/client/p3r/overlay.ts'
 
 const css = readFileSync(new URL('../src/client/p3r.css', import.meta.url), 'utf8')
 const train = readFileSync(new URL('../src/client/p3r/train.css', import.meta.url), 'utf8')
@@ -109,4 +109,16 @@ test('the skin picker is a radio group of three marked cards', async () => {
   const radios = nodes.filter(n => n.props.role === 'radio')
   assert.deepEqual(radios.map(r => [r.props['data-v'], r.props['aria-checked'], r.props.tabIndex]), [['p3', false, -1], ['p4', true, 0], ['p5', false, -1]])
   assert.equal(nodes.filter(n => n.type === 'svg').length, 3)
+})
+
+test('the seam is measured from the layout, not from a column that is still sliding in', () => {
+  const d = new JSDOM('<div id="frame"><div id="side" style="transform: translateX(-80px)"></div><div id="center"></div></div>').window.document
+  const frame = d.getElementById('frame')!, side = d.getElementById('side')!, center = d.getElementById('center')!
+  for (const [el, left] of [[side, 0], [center, 490]] as const) {
+    Object.defineProperty(el, 'offsetParent', { value: frame })
+    Object.defineProperty(el, 'offsetLeft', { value: left })
+    el.getBoundingClientRect = () => ({ left: left - 80, right: left + 410 }) as DOMRect
+  }
+  assert.equal(layoutLeft(side, frame), 0)
+  assert.equal(layoutLeft(center, frame), 490)
 })

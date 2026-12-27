@@ -50,3 +50,16 @@ test('every persona keeps its dark surfaces on a light system', async () => {
     }
   }
 })
+
+test('the command menus inside the composer card keep their own type colour in P3 and P4', () => {
+  const css = readFileSync(new URL('../src/client/p3r.css', import.meta.url), 'utf8')
+  assert.match(css, /\[data-composer-card\] :is\([^{]*\):where\(:not\(\[data-composer-overlay\] \*\)\) \{ color: var\(--p3r-navy\) !important/)
+})
+
+test('session search reads on the light side, and the P4 veil hangs behind the workspace tools', () => {
+  const p3 = readFileSync(new URL('../src/client/p3r.css', import.meta.url), 'utf8')
+  const p4 = readFileSync(new URL('../src/client/p4g.css', import.meta.url), 'utf8')
+  assert.match(p3, /\[class\*="_searchTree"\][^{]*\{ color: var\(--p3r-navy\);\s*--dsw-alias-label-primary: var\(--p3r-navy\)/)
+  assert.match(p4, /\[class\*="_sidebarCol"\]::after \{ z-index: -1; background: var\(--p4g-veil\)/)
+  assert.match(p4, /\[class\*="_sectionHeader"\]::before \{[^}]*z-index: -1; pointer-events: none; background: var\(--p4g-veil\)/)
+})
