@@ -39,6 +39,16 @@ export const P3R_ITEMS: Item[] = [
 
 const isCurrent = (b: HTMLButtonElement | null) => !!b && (b.getAttribute('aria-current') === 'page' || !!b.closest('[class*="_panelEntryActive"]'))
 
+/**
+ * Where the layout puts a column inside the frame. Its on-screen box is no use here: the opening slides the columns in
+ * with transforms, and a measurement taken on the way would leave the seam and the chat short of their place for good.
+ */
+export function layoutLeft(el: HTMLElement, frame: HTMLElement): number {
+  let x = 0
+  for (let e: Element | null = el; e instanceof el.ownerDocument.defaultView!.HTMLElement && e !== frame; e = e.offsetParent) x += e.offsetLeft
+  return x
+}
+
 export interface Workspace { key: string, name: string, current: boolean }
 
 /** Workspaces as listed by the host tree; the current one owns the selected session. */
@@ -58,6 +68,8 @@ export function readWorkspaces(d: Document): Workspace[] {
 }
 
 const STRIP = 150
+/** Height of the row with MORE and the workspace tools. */
+const TOOLS = 78
 /** Beside an open right panel: gap from the seam to the chat, the narrowest chat, its right padding in p3r.css, and the narrowest cell for the P4 television. */
 const SEAM_GAP = 70, CHAT_MIN = 440, CHAT_RIGHT = 40, TV_MIN = 620
 const ease = (t: number) => 1 - Math.pow(1 - t, 3)
@@ -199,7 +211,7 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
     if (Number.isFinite(raw) && raw > 0) setVar(frame, '--p3r-host-side', `${Math.round(raw)}px`)
     // an open right panel narrows the white side (data-p3r-panel in p3r.css) before anything is measured against it
     frame.toggleAttribute('data-p3r-panel', rightPanelWidth(frame, 0) > 0)
-    const col = sideCol(), right = col ? col.getBoundingClientRect().right - fr.left : 0
+    const col = sideCol(), right = col ? layoutLeft(col, frame) + col.offsetWidth : 0
     target = collapsed() || right < 60 ? STRIP : Math.max(STRIP, right)
     // the menu straddles the seam, so the P3 chat starts past it; beside a wide panel it moves below the menu instead
     const past = Math.min(440, Math.max(180, W * .23))
@@ -211,7 +223,7 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
     frame.classList.toggle('p3r-collapsed', target === STRIP)
     // the chat starts past the menu that straddles the seam
     const center = gold ? null : frame.querySelector<HTMLElement>('[class*="_centerCol"], #center')
-    const colLeft = center ? center.getBoundingClientRect().left - fr.left : 0
+    const colLeft = center ? layoutLeft(center, frame) : 0
     if (!gold) {
       setVar(frame, '--p3r-chat-left', `${Math.round(target + (tight ? SEAM_GAP : past))}px`)
       setVar(frame, '--p3r-col-left', `${Math.round(colLeft)}px`)
@@ -323,7 +335,8 @@ export function mountP3R(d: Document, win: Window & typeof globalThis, ui: HTMLE
     const sig = `${top}|${bottom}|${out}`
     if (sig === stringSig) return
     stringSig = sig
-    strings.style.clipPath = `inset(${Math.max(0, top).toFixed(0)}px 0 ${Math.max(0, u.height - bottom).toFixed(0)}px 0)`
+    // the workspace tools and MORE sit in the last strip of the board: the string ends in the veil above them
+    strings.style.clipPath = `inset(${Math.max(0, top).toFixed(0)}px 0 ${Math.max(TOOLS, u.height - bottom).toFixed(0)}px 0)`
     strings.innerHTML = out
   }
   let stringQueued = false
