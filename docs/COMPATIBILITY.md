@@ -1,5 +1,21 @@
 # Compatibility
 
+## 2.1.7
+
+The engine and optional DSH peer ranges include 0.4.1-alpha.1. 0.4.0-rc.2 was not run and is not listed. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.1-alpha.1 desktop app. P5, P3 and P4 were checked in a conversation with program calls, file edits, a failed turn and a question, and in plugins, automation, settings, trajectory, the `/` and `@` menus, session search and the right panel. The full-screen right panel was checked in a browser with an emulated Windows title bar, not in the desktop window itself. The console showed no errors. Replies came from a local mock model.
+
+0.4.1 replaced the `_turnErrorCode` element with a details toggle and moved the Windows sidebar width onto the right column. The rest of what the skin selects is still there.
+
+- P5: the error window looked for the latest turn in a place 0.4 no longer uses, so failures after the first turn showed no window. It now takes the last turn in the transcript and reads the new details block.
+- P5: a program call's result is a dark card on the paper sheet and had kept the paper's dark type. It has light type now, and the title of an open thinking row sits on paper instead of a black strip.
+- P5: the header caption shows the session title only, without the time or status beside it.
+- P5, P3 and P4: a full-screen right panel on the Windows desktop starts at the skin's own sidebar edge.
+- P3 and P4: the transcript no longer shows through behind the usage row under the composer.
+- P3 and P4: the new advanced settings panel on the session modes page keeps its side padding.
+- P4: the slant of the cork board no longer cuts off the third workspace tool.
+
+`npm run test:ui` still targets the 1.x fixtures; see 2.1.5.
+
 ## 2.1.6
 
 The engine and optional DSH peer ranges include 0.4.0-rc.1. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.0-rc.1 desktop app. P5, P3 and P4 were checked on a light and a dark system: new session, a conversation with tool output, plugins, automation and settings. Trajectory, the `/` and `@` menus, session search, the plugin market and the expanded and collapsed sidebar were checked on a light system, the right panel on a dark one. The console showed no errors. Replies came from a local mock model.

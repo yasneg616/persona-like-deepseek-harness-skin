@@ -8,7 +8,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=D81735)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/latest) [![Stars](https://img.shields.io/github/stars/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=111111)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/stargazers) [![MIT](https://img.shields.io/badge/license-MIT-D81735?style=flat-square)](LICENSE)
 
-[**下载安装包 v2.1.6**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.6/dsh-calling-card-skin-2.1.6.tgz) · [发行版本](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [问题反馈](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
+[**下载安装包 v2.1.7**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.7/dsh-calling-card-skin-2.1.7.tgz) · [发行版本](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [问题反馈](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 > 演示录自带示例会话的独立展示页，不是真实账号。
 
-v2.1.6 新增 DSH 0.4.0-rc.1 支持。P3 和 P4 的会话搜索、指令菜单和工作区工具恢复清晰可用。
+v2.1.7 新增 DSH 0.4.1-alpha.1 支持。P5 的出错窗口在每一轮都能正常弹出，程序输出也恢复清晰可读。
 
 ## 核心特色
 
@@ -58,7 +58,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 3. 停止目标 profile，再运行下列命令安装插件、检查配置并启动。
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.6.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.7.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -73,10 +73,10 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 
 ## 兼容性
 
-声明支持下方版本范围。0.3.0-rc.1、rc.2、rc.4、0.4.0-alpha.1 与 0.4.0-rc.1 验证记录在兼容文档中；正式 0.3.0 当时仅声明兼容，未实机验证。窗口控制依赖宿主接口，强制跳过版本检查前请阅读兼容性证据。
+声明支持下方版本范围。0.3.0-rc.1、rc.2、rc.4、0.4.0-alpha.1、0.4.0-rc.1 与 0.4.1-alpha.1 验证记录在兼容文档中；正式 0.3.0 当时仅声明兼容，未实机验证。窗口控制依赖宿主接口，强制跳过版本检查前请阅读兼容性证据。
 
 ```text
->=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1 || 0.4.0-rc.1
+>=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.1-alpha.1
 ```
 
 ## 文档与开发
