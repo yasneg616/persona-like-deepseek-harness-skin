@@ -210,9 +210,12 @@ export function createConversationWindow(doc: Document, win: Window) {
         live = false
       }
       if (!column) return
-      const tail = column.querySelector('[data-chat-flow] > :nth-last-child(1 of [data-chat-turn])')
+      // The host nests rows in slot and step groups (0.4), so take the last row in document order, not a child of the list.
+      const cards = Array.from(column.querySelectorAll(ERROR))
+      const rows = cards.length ? column.querySelectorAll('[data-chat-flow-key][data-chat-turn]') : []
+      const tail = rows[rows.length - 1]
       let newFailure = false
-      for (const card of Array.from(column.querySelectorAll(ERROR))) {
+      for (const card of cards) {
         const flow = card.closest('[data-chat-flow-key]')
         const id = flow?.getAttribute('data-chat-flow-key') || card
         // Loading earlier messages can add errors above the current turn.
@@ -225,8 +228,10 @@ export function createConversationWindow(doc: Document, win: Window) {
       }
       if (newFailure && failure) {
         details.replaceChildren()
-        for (const [selector, tag] of [['[class*="_turnErrorTitle"]', 'h2'], ['[class*="_turnErrorMessage"]', 'p'], ['[class*="_turnErrorCode"]', 'code']]) {
-          const text = failure.querySelector(selector)?.textContent?.trim()
+        for (const [selector, tag] of [['[class*="_turnErrorTitle"]', 'h2'], ['[class*="_turnErrorMessage"]', 'p'], ['[class*="_turnErrorCode"], [class*="_failureDiagnostic"]', 'code']]) {
+          // 0.4.1 replaced the code tag with a folded diagnostic: one element for the code, then the recorded text.
+          const source = failure.querySelector(selector)
+          const text = Array.from(source?.childNodes ?? [], (part) => part.textContent?.trim()).filter(Boolean).join('\n')
           if (!text) continue
           const node = doc.createElement(tag)
           node.textContent = text

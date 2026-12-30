@@ -63,3 +63,32 @@ test('session search reads on the light side, and the P4 veil hangs behind the w
   assert.match(p4, /\[class\*="_sidebarCol"\]::after \{ z-index: -1; background: var\(--p4g-veil\)/)
   assert.match(p4, /\[class\*="_sectionHeader"\]::before \{[^}]*z-index: -1; pointer-events: none; background: var\(--p4g-veil\)/)
 })
+
+test('a full-screen panel on the Windows desktop stops at each persona\'s own sidebar', () => {
+  const p5 = readFileSync(new URL('../src/client/skin.css', import.meta.url), 'utf8')
+  const p3 = readFileSync(new URL('../src/client/p3r.css', import.meta.url), 'utf8')
+  assert.match(p5, /> \[data-rightbar-col\] \{\s*--dsh-windows-sidebar-width: max\(32vw, var\(--dsh-cc-side, 280px\)\) !important/)
+  assert.match(p5, /\[data-sidebar-collapsed\]:not\(\[data-sidebar-drawer\]\) > \[data-rightbar-col\] \{\s*--dsh-windows-sidebar-width: var\(--dsh-cc-rail\) !important/)
+  // The same clamp as the grid track, in vw.
+  const track = /\[data-p3r-panel\] \{ --p3r-side: (min\([^;]+\)); \}/.exec(p3)?.[1]
+  assert.ok(track)
+  assert.ok(p3.includes(`--dsh-windows-sidebar-width: ${track.replaceAll('%', 'vw')} !important`))
+})
+
+test('P4 keeps the whole workspace tool row outside the slant of the cork board', () => {
+  const p4 = readFileSync(new URL('../src/client/p4g.css', import.meta.url), 'utf8')
+  assert.match(p4, /clip-path: polygon\(0 0, 100% 0, calc\(100% - 31px\) calc\(100% - 70px\), 100% calc\(100% - 70px\), 100% 100%, 0 100%\)/)
+})
+
+test('P5 keeps light type on the dark result card and a paper strip behind sticky row titles', () => {
+  const css = readFileSync(new URL('../src/client/skin.css', import.meta.url), 'utf8')
+  assert.match(css, /\[class\*="_ioCard"\] \{[^}]*--dsw-alias-label-secondary: #d9d4ca;[^}]*background: #161616;[^}]*color: #f7f4ee;/)
+  assert.match(css, /\[data-disclosure-header\] \{\s*background: var\(--dsh-cc-paper\) !important;/)
+})
+
+test('P3 and P4 plate the strip under the composer so the transcript stops there', () => {
+  const p3 = readFileSync(new URL('../src/client/p3r.css', import.meta.url), 'utf8')
+  const p4 = readFileSync(new URL('../src/client/p4g.css', import.meta.url), 'utf8')
+  assert.match(p3, /\[data-phase="active"\] \[data-composer-seat\]::before \{[^}]*pointer-events: none; background: var\(--p3r-dock-plate/)
+  assert.match(p4, /--p3r-dock-plate: #/)
+})

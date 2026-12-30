@@ -34,6 +34,12 @@ test('view signals read the panel number the leaf carries', () => {
   assert.equal(resolveSection(signals).no, '03')
 })
 
+test('the caption names the session, not the status and age beside it', () => {
+  const row = (inner: string) => new JSDOM(`<div data-row-key="session:a" aria-selected="true">${inner}</div>`).window.document
+  assert.equal(readViewSignals(row('<span>等待回答</span><span class="x_text y_title"><span>檢查專案</span></span><span>刚刚</span>')).sessionLabel, '檢查專案')
+  assert.equal(readViewSignals(row('檢查專案')).sessionLabel, '檢查專案')
+})
+
 test('caption box updates in place and disposes', () => {
   const doc = new JSDOM('<div id="host"></div>').window.document
   const caption = createCaption(doc)

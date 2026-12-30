@@ -238,6 +238,13 @@ html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay]):not([data-right
 html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay]):not([data-rightbar-fullscreen]) > [data-side="rightbar"] {
   left: calc(100% - var(--dsh-cc-right, 0px)) !important;
 }
+/* On the Windows desktop a full-screen panel stops at the native sidebar. This one is wider: stop at its edge (vw, since a % would resolve against the panel's column). */
+html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay]):not([data-sidebar-drawer]) > [data-rightbar-col] {
+  --dsh-windows-sidebar-width: max(32vw, var(--dsh-cc-side, 280px)) !important;
+}
+html[data-dsh-calling-card-skin] div:has(> [data-shell-overlay])[data-sidebar-collapsed]:not([data-sidebar-drawer]) > [data-rightbar-col] {
+  --dsh-windows-sidebar-width: var(--dsh-cc-rail) !important;
+}
 html[data-dsh-calling-card-skin] [data-rightbar-col] {
   background: #111;
   box-shadow: inset 7px 0 0 #fff;
@@ -948,6 +955,20 @@ html[data-dsh-calling-card-skin] [data-chat-flow-kind="tool-call"] pre {
   font-size: max(15px, var(--dsh-code-font-size, 15px));
   line-height: 1.6;
   margin-top: 12px;
+}
+/* An open row's title sticks to the top on an opaque strip in the canvas colour; on the paper that strip has to be paper. */
+html[data-dsh-persona="p5"] :is([data-chat-flow-kind="assistant-step"], [data-chat-flow-kind="tool-call"]) [data-disclosure-header] {
+  background: var(--dsh-cc-paper) !important;
+}
+/* A program call's result is a dark card on the same paper. It is not a <pre>, so it needs the light type spelled out as well. */
+html[data-dsh-persona="p5"] [data-chat-flow-kind] [class*="_ioCard"],
+html[data-dsh-persona="p5"] [data-step-process-content] [class*="_ioCard"] {
+  --dsw-alias-label-primary: #f7f4ee;
+  --dsw-alias-label-secondary: #d9d4ca;
+  --dsw-alias-label-caption: #a39d92;
+  --dsw-alias-state-error-primary: #ff6b7d;
+  background: #161616;
+  color: #f7f4ee;
 }
 
 /* Composer stays a flat white sheet. No clip-path, so the caret and send stay hittable. */
@@ -3084,7 +3105,7 @@ html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] [class*="_turnErrorMes
   font-size: 13.5px;
   line-height: 1.65;
 }
-html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] [class*="_turnErrorCode"] {
+html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] :is([class*="_turnErrorCode"], [class*="_failureToggle"]) {
   align-self: start;
   margin-top: 2px;
   padding: 1px 8px;
@@ -3092,6 +3113,16 @@ html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] [class*="_turnErrorCod
   color: #0c0c0c !important;
   font-size: 11.5px !important;
   clip-path: var(--cc-slant);
+}
+/* 0.4.1 folds the code and the provider's own text behind this toggle. */
+html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] [class*="_failureToggle"] { margin-top: 6px; }
+html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] [class*="_failureToggle"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -3px var(--dsh-cc-red);
+}
+html[data-dsh-calling-card-skin] [class*="_turnErrorRow"] [class*="_failureDiagnostic"] {
+  margin-top: 8px;
+  color: #bdbdbd;
 }
 
 /* --- Non-modal question and failure window beside the transcript. --- */
@@ -3232,6 +3263,7 @@ html[data-dsh-calling-card-skin] .dsh-cc-window-details code {
   padding: 2px 7px;
   background: #a90013;
   color: #fff;
+  white-space: pre-line;
 }
 html[data-dsh-calling-card-skin] .dsh-cc-window-seam {
   position: fixed;

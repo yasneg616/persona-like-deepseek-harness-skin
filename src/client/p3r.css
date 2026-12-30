@@ -34,6 +34,8 @@ html[data-dsh-persona="p3r"] [data-p3r]:not([data-sidebar-collapsed], [data-side
 html[data-dsh-persona="p3r"] [data-p3r][data-p3r-panel] { --p3r-side: min(46%, max(26%, var(--p3r-host-side, 280px))); }
 html[data-dsh-persona="p3r"] [data-p3r-panel]:not([data-rightbar-fullscreen]) [data-rightbar-col] [data-sidebar-right-panel][data-sidebar-right-open] { max-width: var(--p3r-right); }
 html[data-dsh-persona="p3r"] [data-p3r-panel]:not([data-rightbar-fullscreen]) > [data-side="rightbar"] { left: calc(100% - var(--p3r-right, 0px)) !important; }
+/* on the Windows desktop a full-screen panel stops at the native sidebar; stop at this wider side instead (the same clamp in vw: a % would resolve against the panel's column) */
+html[data-dsh-persona="p3r"] [data-p3r][data-p3r-panel]:not([data-sidebar-collapsed], [data-sidebar-drawer]) > [data-rightbar-col] { --dsh-windows-sidebar-width: min(46vw, max(26vw, var(--p3r-host-side, 280px))) !important; }
 html[data-dsh-persona="p3r"] [data-p3r][data-p3r-tight] [class*="_centerCol"], html[data-dsh-persona="p3r"] [data-p3r][data-p3r-tight] > #center { padding-top: clamp(250px, 20.8vw, 430px) !important; }
 /* a full-screen right panel takes the whole window; the menu, clock and player would float on top of it */
 html[data-dsh-persona="p3r"] [data-rightbar-fullscreen] .p3r-ui, html[data-dsh-persona="p3r"] [data-rightbar-fullscreen] .p3r-ui * { visibility: hidden !important; }
@@ -291,6 +293,8 @@ html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card]::after { content: "
 /* navy is for the white card only: the / and @ menus hang inside the card but are dark sheets of their own */
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card] :is([data-composer-input], [contenteditable], textarea, button, [class*="_tools"], [class*="_trailing"]):where(:not([data-composer-overlay] *)) { color: var(--p3r-navy) !important; font-family: var(--p3r-sans); }
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-card] [class*="_primary"] { width: 46px !important; height: 46px !important; border: 0 !important; border-radius: 0 !important; background: var(--p3r-red) !important; color: #fff !important; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+/* the seat is see-through here, so the transcript would run on under the usage row: a plate hides that last strip */
+html[data-dsh-persona="p3r"] [data-p3r] [data-phase="active"] [data-composer-seat]::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 40px; pointer-events: none; background: var(--p3r-dock-plate, #07175f); -webkit-mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent); }
 html[data-dsh-persona="p3r"] [data-p3r] [data-composer-seat] [class*="_dock"] { color: var(--p3r-pale) !important; font: italic 700 13px var(--p3r-cond), var(--p3r-sans) !important; letter-spacing: 1px; }
 
 /* ------------------------------------------------------------------ the dive-in opening */
@@ -324,6 +328,9 @@ html[data-dsh-persona="p3r"] :is([data-menu-material], [data-dockkit-tab-menu]) 
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
   filter: drop-shadow(6px 6px 0 #34e1ff); font-family: CcSans, "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   animation: p3r-menu-in .18s cubic-bezier(.2,.9,.2,1.1); }
+/* these surfaces hold switches or prose instead of menu rows, which bring no inset of their own */
+html[data-dsh-persona="p3r"] [data-menu-material][class*="_advancedPanel"] { padding: 4px 18px !important; }
+html[data-dsh-persona="p3r"] [data-menu-material]:is([class*="_warningPopover"], [class*="_typeFilterPanel"]) { padding: 14px 18px !important; }
 @keyframes p3r-menu-in { from { opacity: 0; translate: -10px 6px; } to { opacity: 1; translate: 0 0; } }
 html[data-dsh-persona="p3r"] :is([data-menu-material], [data-dockkit-tab-menu]) > [class*="_material_"], html[data-dsh-persona="p3r"] [data-menu-backing] { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; border: 0 !important; }
 html[data-dsh-persona="p3r"] :is([data-menu-material], [data-dockkit-tab-menu]) :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {

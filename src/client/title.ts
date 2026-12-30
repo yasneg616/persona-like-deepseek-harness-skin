@@ -97,11 +97,13 @@ function firstMeaningful(...values: Array<string | null | undefined>): string | 
 
 export function readViewSignals(documentRef: Document): ViewSignals {
   const current = documentRef.querySelector('[aria-current="page"]')
+  const row = documentRef.querySelector('[data-row-key^="session:"][aria-selected="true"]')
   return {
     panelLabel: visibleText(current),
     panelNumber: current?.getAttribute('data-cc-num') ?? null,
     headerLabel: visibleText(documentRef.querySelector('[data-conversation-header-leading]')),
-    sessionLabel: visibleText(documentRef.querySelector('[data-row-key^="session:"][aria-selected="true"]')),
+    // The row also holds its status, age and buttons; only the title span names the session.
+    sessionLabel: visibleText(row?.querySelector(':scope > [class*="_title"]') ?? row),
     phase: documentRef.querySelector('[data-phase]')?.getAttribute('data-phase') ?? null,
   }
 }
