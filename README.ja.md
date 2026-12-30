@@ -8,7 +8,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=D81735)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/latest) [![Stars](https://img.shields.io/github/stars/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=111111)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/stargazers) [![MIT](https://img.shields.io/badge/license-MIT-D81735?style=flat-square)](LICENSE)
 
-[**ダウンロード v2.1.7**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.7/dsh-calling-card-skin-2.1.7.tgz) · [リリース](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [不具合報告](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
+[**ダウンロード v2.1.8**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.8/dsh-calling-card-skin-2.1.8.tgz) · [リリース](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [不具合報告](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
 
 </div>
 
@@ -18,7 +18,7 @@ DeepSeek Harness のデスクトップ版と Web 版向けの独立した UI ス
 
 > デモはサンプルセッションを使ったプレビュー環境で撮影されており、実際のアカウントではありません。
 
-v2.1.7 DSH 0.4.1-alpha.1 に対応しました。P5 のエラーウィンドウがどのターンでも開くようになり、プログラムの出力も読みやすくなりました。
+v2.1.8 DSH 0.4.0-rc.2 に対応しました。npm 版 DSH でも 3 つのスタイルがすべて正しく表示され、P5 のファイル、検索、ターミナルの結果が読みやすくなりました。
 
 ## 主な機能
 
@@ -58,7 +58,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 3. 対象プロファイルのプロセスを停止し、以下のコマンドで追加、設定確認、起動を行います。
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.7.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.8.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -73,10 +73,10 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 
 ## 互換性
 
-宣言された対応範囲は以下のとおりです。0.3.0-rc.1、rc.2、rc.4、0.4.0-alpha.1、0.4.0-rc.1 と 0.4.1-alpha.1 は互換性資料に検証記録がありますが、正式版 0.3.0 は当時互換性の宣言のみで実機確認されていません。ウィンドウ操作はホストのインターフェースに依存します。バージョン制限を解除する前に資料を参照してください。
+宣言された対応範囲は以下のとおりです。0.3.0-rc.1、rc.2、rc.4、0.4.0-alpha.1、0.4.0-rc.1、0.4.0-rc.2 と 0.4.1-alpha.1 は互換性資料に検証記録がありますが、正式版 0.3.0 は当時互換性の宣言のみで実機確認されていません。ウィンドウ操作はホストのインターフェースに依存します。バージョン制限を解除する前に資料を参照してください。
 
 ```text
->=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.1-alpha.1
+>=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2 || 0.4.1-alpha.1
 ```
 
 ## ドキュメントと開発

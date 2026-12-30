@@ -2,6 +2,7 @@ import { mountP3Chrome } from './p3-chrome.ts'
 import { createAmbientGovernor } from './ambient.ts'
 import { BrandMark, BrandName, CallingCardOverlay, HeroMark } from './overlay.tsx'
 import { installSkinStyle, STYLE_ID } from './dom.ts'
+import { followHostPrefixes } from './host-prefix.ts'
 import { createPersonaPreference, PersonaOverlay, PersonaSettings, usePersona } from './persona.tsx'
 import { CALLING_CARD_SOURCE, personaTokens, type ThemeTokenOverrides } from './tokens.ts'
 import { createElement } from 'react'
@@ -85,6 +86,7 @@ export function apply(ctx: SkinContext, documentRef: Document = document, css = 
     p4g.dataset.pluginCss = 'dsh-calling-card-skin/p4g.css'
     p4g.textContent = rescopeP3R(p3rCss, 'p4g') + '\n' + p4gCss
     documentRef.head.append(p4g)
+    const stopPrefixes = followHostPrefixes(documentRef, [callingCard, alternate, essentials, p3r, p4g].filter(sheet => sheet !== null))
     let releaseTokens = () => {}
     const restamp = () => { root.style.colorScheme = 'dark' }
     const paint = () => {
@@ -107,6 +109,7 @@ export function apply(ctx: SkinContext, documentRef: Document = document, css = 
       stopPreference()
       stopListen?.()
       releaseTokens()
+      stopPrefixes()
       alternate.remove()
       p3r.remove()
       p4g.remove()

@@ -82,7 +82,9 @@ test('P4 keeps the whole workspace tool row outside the slant of the cork board'
 
 test('P5 keeps light type on the dark result card and a paper strip behind sticky row titles', () => {
   const css = readFileSync(new URL('../src/client/skin.css', import.meta.url), 'utf8')
-  assert.match(css, /\[class\*="_ioCard"\] \{[^}]*--dsw-alias-label-secondary: #d9d4ca;[^}]*background: #161616;[^}]*color: #f7f4ee;/)
+  assert.match(css, /\[class\*="_ioCard"\], \[data-diff\], \[data-read\], \[data-search\], \[data-web\], \[data-terminal\]\) \{[^}]*--dsw-alias-label-secondary: #d9d4ca;[^}]*color: #f7f4ee;/)
+  assert.match(css, /\[class\*="_ioCard"\] \{\s*background: #161616;/)
+  assert.match(css, /\[data-disclosure-header\] \[class\*="_tag"\]\[data-tone="neutral"\] \{\s*color: #f7f4ee;/)
   assert.match(css, /\[data-disclosure-header\] \{\s*background: var\(--dsh-cc-paper\) !important;/)
 })
 

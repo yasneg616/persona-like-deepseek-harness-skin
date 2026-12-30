@@ -1,5 +1,14 @@
 # Compatibility
 
+## 2.1.8
+
+The engine and optional DSH peer ranges include 0.4.0-rc.2. There is no public archive of the 0.4.0-rc.2 desktop app here, so the skin was run on the npm packages of that version, in a `DSH_HOME` of its own, and again on a copy of them that carries the class prefixes of the desktop build. P5, P3 and P4 were checked in a conversation with read, search, terminal, write and edit results, a failed turn and a question, and in plugins, automation, settings, trajectory, the `/` and `@` menus, session search and the right panel. The console showed no errors apart from one connection notice of the host during a cold start. Replies came from a local mock model.
+
+0.4.0-rc.2 differs from 0.4.0-rc.1 in 14 source files. The one that matters here is the Windows sidebar width on the right column, which 2.1.7 already handles.
+
+- The class prefixes of the host differ between the desktop app and the npm packages, also within one version. Some rules named the desktop prefixes, so on the npm build the plugins page, the settings, the P4 folder cards and others lost part of their style. The skin now reads the prefixes of the running host from its stylesheets (`src/client/host-prefix.ts`). On the desktop build nothing is rewritten.
+- P5: diff, read, search, web and terminal results are dark cards on the paper sheet and had partly kept the paper's dark type. They have light type now, and so has the exit code beside a row title. Web results were not produced in this check.
+
 ## 2.1.7
 
 The engine and optional DSH peer ranges include 0.4.1-alpha.1. 0.4.0-rc.2 was not run and is not listed. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.1-alpha.1 desktop app. P5, P3 and P4 were checked in a conversation with program calls, file edits, a failed turn and a question, and in plugins, automation, settings, trajectory, the `/` and `@` menus, session search and the right panel. The full-screen right panel was checked in a browser with an emulated Windows title bar, not in the desktop window itself. The console showed no errors. Replies came from a local mock model.
