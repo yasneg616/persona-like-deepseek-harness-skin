@@ -960,14 +960,21 @@ html[data-dsh-calling-card-skin] [data-chat-flow-kind="tool-call"] pre {
 html[data-dsh-persona="p5"] :is([data-chat-flow-kind="assistant-step"], [data-chat-flow-kind="tool-call"]) [data-disclosure-header] {
   background: var(--dsh-cc-paper) !important;
 }
-/* A program call's result is a dark card on the same paper. It is not a <pre>, so it needs the light type spelled out as well. */
-html[data-dsh-persona="p5"] [data-chat-flow-kind] [class*="_ioCard"],
-html[data-dsh-persona="p5"] [data-step-process-content] [class*="_ioCard"] {
+/* Program, diff, read, search, web and terminal results are dark cards on the same paper. They are not <pre>, so they need the light type spelled out as well. */
+html[data-dsh-persona="p5"] :is([data-chat-flow-kind], [data-step-process-content]) :is([class*="_ioCard"], [data-diff], [data-read], [data-search], [data-web], [data-terminal]) {
   --dsw-alias-label-primary: #f7f4ee;
   --dsw-alias-label-secondary: #d9d4ca;
+  --dsw-alias-label-tertiary: #a39d92;
   --dsw-alias-label-caption: #a39d92;
   --dsw-alias-state-error-primary: #ff6b7d;
+  color: #f7f4ee;
+}
+html[data-dsh-persona="p5"] :is([data-chat-flow-kind], [data-step-process-content]) [class*="_ioCard"] {
   background: #161616;
+}
+
+/* The tag beside a row title (exit code, for one) is a dark pill as well. */
+html[data-dsh-persona="p5"] :is([data-chat-flow-kind], [data-step-process-content]) [data-disclosure-header] [class*="_tag"][data-tone="neutral"] {
   color: #f7f4ee;
 }
 
