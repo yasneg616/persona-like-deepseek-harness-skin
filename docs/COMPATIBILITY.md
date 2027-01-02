@@ -1,5 +1,13 @@
 # Compatibility
 
+## 2.1.9
+
+The engine and optional DSH peer ranges include 0.4.1-alpha.2. The skin was run in a throwaway `DSH_HOME` with the `dsh` bundled in the 0.4.1-alpha.2 desktop app. P5, P3 and P4 were checked in a conversation with program calls and, in the traditional mode, read, search, terminal and edit results, with one-line, multi-line and 25-line messages, with the composer at rest and expanded, and in plugins, automation, trajectory, the `/` and `@` menus, session search, the delete dialog, the file editor and the right panel. The console showed no errors apart from one connection notice of the host during a cold start. Replies came from a local mock model. Image results of a web search and image previews in tool rows are new in this version and were not produced in this check.
+
+- The composer can be expanded. Its button sat on the P5 cream sheet in light grey and is dark there now, and light beside attachments. The slanted paper of P3 and P4 was cut in percent, so a tall draft lost its first line and its bottom row; the slant now ends at 10px.
+- User messages had the same percent cut in P3 and P4. The first lines of a long message ran off the paper. The slant now ends at 14px.
+- The host caps a message at 82% of its row. In this skin that row is the slip itself, so every message wrapped early. The slip now uses its full width.
+
 ## 2.1.8
 
 The engine and optional DSH peer ranges include 0.4.0-rc.2. There is no public archive of the 0.4.0-rc.2 desktop app here, so the skin was run on the npm packages of that version, in a `DSH_HOME` of its own, and again on a copy of them that carries the class prefixes of the desktop build. P5, P3 and P4 were checked in a conversation with read, search, terminal, write and edit results, a failed turn and a question, and in plugins, automation, settings, trajectory, the `/` and `@` menus, session search and the right panel. The console showed no errors apart from one connection notice of the host during a cold start. Replies came from a local mock model.

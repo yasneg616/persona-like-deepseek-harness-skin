@@ -8,7 +8,7 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=D81735)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/latest) [![Stars](https://img.shields.io/github/stars/yasneg616/persona-like-deepseek-harness-skin?style=flat-square&color=111111)](https://github.com/yasneg616/persona-like-deepseek-harness-skin/stargazers) [![MIT](https://img.shields.io/badge/license-MIT-D81735?style=flat-square)](LICENSE)
 
-[**다운로드 v2.1.8**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.8/dsh-calling-card-skin-2.1.8.tgz) · [릴리스](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [문제 신고](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
+[**다운로드 v2.1.9**](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases/download/v2.1.9/dsh-calling-card-skin-2.1.9.tgz) · [릴리스](https://github.com/yasneg616/persona-like-deepseek-harness-skin/releases) · [문제 신고](https://github.com/yasneg616/persona-like-deepseek-harness-skin/issues)
 
 </div>
 
@@ -18,7 +18,7 @@ DeepSeek Harness 데스크톱 및 웹 클라이언트를 위한 독립 UI 스킨
 
 > 데모는 예시 세션을 사용한 프리뷰 환경에서 촬영되었으며 실제 계정이 아닙니다.
 
-v2.1.8 DSH 0.4.0-rc.2를 지원합니다. npm 버전 DSH에서도 세 가지 스타일이 온전히 표시되며, P5의 파일, 검색, 터미널 결과를 또렷하게 읽을 수 있습니다.
+v2.1.9 DSH 0.4.1-alpha.2와 펼칠 수 있는 입력창을 지원합니다. 긴 메시지도 글자가 종이를 벗어나지 않으며, 메시지가 너무 일찍 줄바꿈되지 않습니다.
 
 ## 주요 특징
 
@@ -58,7 +58,7 @@ dsh --profile calling-card --from-default-profile web --dump-config
 3. 대상 프로필을 종료한 뒤 아래 명령으로 패키지를 추가하고 설정을 확인한 후 실행합니다.
 
 ```powershell
-dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.8.tgz
+dsh plugin --profile calling-card add .\dsh-calling-card-skin-2.1.9.tgz
 dsh --profile calling-card --dump-config
 dsh --profile calling-card
 ```
@@ -73,10 +73,10 @@ dsh plugin --profile calling-card remove dsh-calling-card-skin
 
 ## 호환성
 
-선언된 지원 범위는 아래와 같습니다. 0.3.0-rc.1, rc.2, rc.4, 0.4.0-alpha.1, 0.4.0-rc.1, 0.4.0-rc.2 및 0.4.1-alpha.1의 검증 기록이 있지만, 정식 0.3.0은 당시 호환성만 선언되었고 실제 환경에서 검증하지 않았습니다. 창 제어는 호스트 인터페이스에 따라 달라집니다. 버전 제한을 해제하기 전에 호환성 문서를 참고하세요.
+선언된 지원 범위는 아래와 같습니다. 0.3.0-rc.1, rc.2, rc.4, 0.4.0-alpha.1, 0.4.0-rc.1, 0.4.0-rc.2, 0.4.1-alpha.1 및 0.4.1-alpha.2의 검증 기록이 있지만, 정식 0.3.0은 당시 호환성만 선언되었고 실제 환경에서 검증하지 않았습니다. 창 제어는 호스트 인터페이스에 따라 달라집니다. 버전 제한을 해제하기 전에 호환성 문서를 참고하세요.
 
 ```text
->=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2 || 0.4.1-alpha.1
+>=0.2.0-rc.2 <0.2.2-0 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4 || 0.3.0 || 0.4.0-alpha.1 || 0.4.0-rc.1 || 0.4.0-rc.2 || 0.4.1-alpha.1 || 0.4.1-alpha.2
 ```
 
 ## 문서 및 개발
