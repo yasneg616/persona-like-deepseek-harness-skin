@@ -853,7 +853,8 @@ html[data-dsh-calling-card-skin] [data-chat-flow-kind="steering"]::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  clip-path: polygon(1% 0, 100% 2%, 98% 91%, 90% 93%, 88% 100%, 0 96%);
+  /* Capped in pixels, so the notch stays below the text of a long message. */
+  clip-path: polygon(1% 0, 100% min(2%, 8px), 98% calc(100% - min(9%, 14px)), 90% calc(100% - min(7%, 11px)), 88% 100%, 0 calc(100% - min(4%, 7px)));
 }
 html[data-dsh-calling-card-skin] [data-chat-flow-kind="user"]::before,
 html[data-dsh-calling-card-skin] [data-chat-flow-kind="steering"]::before {
@@ -866,6 +867,11 @@ html[data-dsh-calling-card-skin] [data-chat-flow-kind="steering"]::after {
   inset: 3px 4px 4px;
   background: #0c0c0c;
   z-index: -1;
+}
+
+/* The host caps the text at 82% of its row; here that row is the slip itself, already shrunk to the text. */
+html[data-dsh-calling-card-skin] :is([data-chat-flow-kind="user"], [data-chat-flow-kind="steering"]) [class*="_userStack"] {
+  max-width: 100%;
 }
 
 /* Assistant and tool sheets: white paper, flat body, stamped headings. */
@@ -1822,6 +1828,22 @@ html[data-dsh-calling-card-skin] [data-phase="active"] [data-composer-card] [dat
 }
 html[data-dsh-calling-card-skin] [data-phase="active"] [data-composer-card] [data-input-scroll] {
   margin-inline: 8px;
+}
+/* An expanded draft is shorter than its box, so the ring around the text would show as a line across it. The caret marks the focus. */
+html[data-dsh-calling-card-skin] [data-composer-expandable] [data-input-scroll] [data-composer-input]:focus-visible {
+  outline: none;
+}
+/* The expand button (0.4.1-alpha.2) sits on the cream sheet, or beside the attachments on the black card. */
+html[data-dsh-calling-card-skin] [data-phase="active"] [data-composer-expandable] [data-input-scroll] + button {
+  border-radius: 0;
+  color: #141414;
+}
+html[data-dsh-calling-card-skin] [data-phase="active"] [data-composer-expandable] [data-slot="conversation.input.attachments"]:has([class*="_rail"]) ~ button {
+  color: #f7f4ee;
+}
+html[data-dsh-calling-card-skin] [data-phase="active"] [data-composer-expandable] [data-input-scroll] + button:hover:enabled {
+  background: #b70016;
+  color: #fff;
 }
 html[data-dsh-calling-card-skin] [data-phase="active"] [data-composer-card] > [data-composer-input] {
   box-sizing: border-box;
